@@ -237,6 +237,11 @@ def normalize_h1(h1):
 
 def build_body(body, prefix, h1):
     """Return (html, sections[(id, title)], faqs[(q,a), ...])."""
+    # strip internal strategy notes that must not appear in public copy
+    body = (body or "").replace(
+        "Market figures compiled Dec 2026 from published installer rates "
+        "(CoolChannels, Newway, Fortified and others). ", "")
+    body = body.replace(" rates client-approved Dec 2026 \u2192 ", " ")
     sections = split_sections(body)
     html_out = []
     toc = []
@@ -260,7 +265,12 @@ def build_body(body, prefix, h1):
             first = False
             continue
         first = False
-        sid = slugify(heading)
+        custom = re.search(r"\s*\{#([A-Za-z0-9_-]+)\}\s*$", heading)
+        if custom:
+            sid = custom.group(1)
+            heading = heading[: custom.start()].rstrip()
+        else:
+            sid = slugify(heading)
         if heading.strip().lower() in ("faq", "faqs", "frequently asked questions"):
             faqs = faq_from_chunk(render_chunk(chunk, prefix))
             if faqs:
@@ -655,6 +665,24 @@ def shell(row, prefix, main_html, schemas, active_group="", body_class="",
 # Page-type renderers
 # --------------------------------------------------------------------------
 
+def clean_rate(text: str) -> str:
+    """Strip internal strategy notes (competitor analysis, approval flags)
+    from the CSV's Recommended_Pricing column before public display."""
+    t = (text or "").strip()
+    for marker in ("POSITIONING LOGIC", "Market (Dec 2026", "Market context",
+                   "Market (Dec", "sourced — see Research", "Research Sources"):
+        i = t.find(marker)
+        if i != -1:
+            t = t[:i]
+    t = re.sub(r"^(RECOMMENDED RATE CARD|FULL RECOMMENDED PRICE CARD|"
+               r"RECOMMENDED PRICING|RECOMMENDED)[^:]*:\s*", "", t, flags=re.I)
+    t = re.sub(r"client-approved[^.;]*", "", t, flags=re.I)
+    t = re.sub(r"pending W COOL[^.;]*", "", t, flags=re.I)
+    t = t.replace("(incl. GST — )", "(incl. GST)").replace("(incl. GST —)", "(incl. GST)")
+    t = re.sub(r"\s{2,}", " ", t)
+    return t.strip(" -–;:,.") or ""
+
+
 def hero_html(prefix, row, variant, eyebrow, lede="", trail=None, extra=""):
     h1 = row["H1"]
     crumbs = breadcrumb_html(prefix, trail) if trail else ""
@@ -680,16 +708,12 @@ def sidebar_html(prefix, toc, row, related=None):
           <ul>{toc_items}</ul>
         </details>"""
 
-    price = (row.get("Recommended_Pricing") or "").strip()
+    price = clean_rate(row.get("Recommended_Pricing") or "")
     price_block = ""
     if price and price not in ("—", "-", "–"):
-        price_clean = re.sub(r"^(RECOMMENDED RATE CARD|FULL RECOMMENDED PRICE CARD)[^:]*:\s*",
-                             "", price, flags=re.I)
-        price_clean = price_clean.replace("(incl. GST — pending W COOL approval)",
-                                          "(incl. GST)").replace("client-approved Dec 2026", "")
         price_block = f"""<div class="side__price">
             <span class="side__label">Rate guide</span>
-            <p>{esc(price_clean.strip(' .'))}.</p>
+            <p>{esc(price)}.</p>
           </div>"""
 
     return f"""<aside class="side" aria-label="Page utilities">
