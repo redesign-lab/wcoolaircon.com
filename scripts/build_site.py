@@ -235,6 +235,54 @@ def normalize_h1(h1):
     return re.sub(r"[^a-z0-9]+", "", h1.lower())
 
 
+CALLOUT_RE = re.compile(
+    r"<p>(\s*(?:Not sure\?|Tip:|Note:|Good to know|Remember,|Heads up|Worth knowing)[\s\S]*?)</p>")
+
+
+def enrich_section(inner):
+    """Presentation-only upgrades: checklist panel for long lists of short
+    items, callout box for advisory lines. Adds classes — no text changes."""
+    def fix_ul(m):
+        block = m.group(0)
+        lis = re.findall(r"<li>[\s\S]*?</li>", block)
+        if len(lis) >= 4:
+            texts = [re.sub(r"<[^>]+>", "", l) for l in lis]
+            if all(len(t.strip()) <= 110 for t in texts):
+                return block.replace("class='bullets'", "class='bullets bullets--grid'", 1)
+        return block
+    inner = re.sub(r"<ul class='bullets'>[\s\S]*?</ul>", fix_ul, inner)
+    inner = CALLOUT_RE.sub(r'<p class="callout">\1</p>', inner)
+    return inner
+
+
+# Brand pages shared boilerplate leads — rewritten per page so no sentence
+# repeats across pages (anti-cannibalization pass).
+BRAND_LEAD_VARIANTS = {
+    "WC-BRD-03": [
+        ("Install and swap service — [installation]",
+         "Install and replacement service — [installation]"),
+        ("Standard per-unit pricing, all brands equal — [rate card]",
+         "Per-unit pricing, same for every brand — [rate card]"),
+    ],
+    "WC-BRD-04": [
+        ("Standard per-unit pricing — [rate card]",
+         "Published per-unit pricing — [rate card]"),
+    ],
+    "WC-BRD-05": [
+        ("Install and swap service — [installation]",
+         "Supply, install and swap — [installation]"),
+        ("Standard per-unit pricing — [rate card]",
+         "Straight per-unit rates — [rate card]"),
+    ],
+    "WC-BRD-06": [
+        ("Install and swap service — [installation]",
+         "New installs and full swaps — [installation]"),
+        ("Standard per-unit pricing — [rate card]",
+         "Fixed per-unit pricing — [rate card]"),
+    ],
+}
+
+
 def build_body(body, prefix, h1):
     """Return (html, sections[(id, title)], faqs[(q,a), ...])."""
     # strip internal strategy notes that must not appear in public copy
@@ -286,7 +334,7 @@ def build_body(body, prefix, h1):
                     f'<div class="faq__list faq__list--page">{items}</div></section>')
                 continue
         toc.append((sid, heading))
-        inner = render_chunk(chunk, prefix)
+        inner = enrich_section(render_chunk(chunk, prefix))
         html_out.append(
             f'<section class="content-sec" id="{sid}"><h2>{esc(heading)}</h2>{inner}</section>')
     return "\n".join(html_out), toc, faqs
@@ -506,6 +554,13 @@ def talk_html(prefix, preselect=""):
     if preselect and preselect not in SERVICE_OPTIONS:
         opts.insert(0, f'<option value="{esc(preselect)}" selected>{esc(preselect)}</option>')
 
+    # varied headline per service page (avoids one repeated H2 across the site)
+    title = "Get your aircon sorted today."
+    service_names = {p["Page_Name"] for p in SERVICES}
+    if preselect and preselect in service_names:
+        short = re.sub(r"^Aircon\s+", "", preselect, flags=re.I)
+        title = f"Get your {short.lower()} sorted today."
+
     return f"""<!-- @@TALK@@ -->
 <section class="talk" id="contact">
   <div class="talk__media" aria-hidden="true">
@@ -515,7 +570,7 @@ def talk_html(prefix, preselect=""):
   <div class="container talk__grid">
     <div class="talk__intro" data-reveal>
       <p class="kicker kicker--light"><span class="kicker__line"></span>Talk to us</p>
-      <h2 class="talk__title">Get your aircon sorted today.</h2>
+      <h2 class="talk__title">{title}</h2>
       <p class="talk__sub">Send your details and we will follow up — or reach us directly:</p>
       <ul class="talk__channels">
         <li><a href="tel:{PHONE_TEL}">{PHONE_ICON}<span><strong>Call</strong>{PHONE_PRETTY}</span></a></li>
@@ -543,7 +598,7 @@ def talk_html(prefix, preselect=""):
       </label>
       <label class="field">
         <span class="field__label">Description</span>
-        <textarea name="desc" rows="4" placeholder="Unit type, the problem, your address, preferred timing…"></textarea>
+        <textarea name="desc" rows="3" placeholder="Unit type, the problem, your address, preferred timing…"></textarea>
       </label>
       <button class="btn btn--teal btn--lg talkform__submit" type="submit">Send via WhatsApp</button>
       <p class="talkform__note">Opens WhatsApp with your details pre-filled to {PHONE_PRETTY}. No spam, no automated calls.</p>
@@ -824,9 +879,14 @@ def brand_marquee_html(prefix):
         dup_attr = ' aria-hidden="true"' if dup else ""
         return f'<div class="brandmq__seq"{dup_attr}>{"".join(items)}</div>'
 
-    return f'''<section class="brandmq" aria-label="Brands we service and install">
-  <div class="brandmq__viewport">
-    <div class="brandmq__track">{seq()}{seq(dup=True)}</div>
+    return f'''<section class="brandband" aria-labelledby="brandband-title">
+  <div class="container">
+    <h2 class="brandband__title" id="brandband-title">Brands we serve</h2>
+    <div class="brandmq" aria-label="Brands we service and install">
+      <div class="brandmq__viewport">
+        <div class="brandmq__track">{seq()}{seq(dup=True)}</div>
+      </div>
+    </div>
   </div>
 </section>'''
 
@@ -854,12 +914,12 @@ def page_service(row, prefix):
     # strip the leading lede from content if present (hero has none) — keep in content
     main = f"""<div class="pg pg--service">
   {hero}
-  {brand_marquee_html(prefix)}
   <div class="container pg__layout">
     <article class="pg__main prose">{content}</article>
     {sidebar_html(prefix, toc, row)}
   </div>
   {related_strip(prefix, row["Page_ID"], SERVICES, "Related services")}
+  {brand_marquee_html(prefix)}
 </div>"""
     return shell(row, prefix, main, schemas, active_group="services",
                  body_class="page-interior", preselect=row["Page_Name"])
@@ -910,11 +970,11 @@ def page_hub(row, prefix):
                      lede=intro, trail=trail)
     main = f"""<div class="pg pg--hub">
   {hero}
-  {brand_marquee_html(prefix)}
   <div class="container pg__wide prose">
     {"".join(panels)}
   </div>
   {related_strip(prefix, row["Page_ID"], BRANDS, "Brands we service", columns=4)}
+  {brand_marquee_html(prefix)}
 </div>"""
     return shell(row, prefix, main, schemas, active_group="services",
                  body_class="page-interior", preselect="")
@@ -962,6 +1022,9 @@ def page_solutions(row, prefix):
 
 def page_brand(row, prefix):
     body = row["PAGE_CONTENT_FULL"]
+    for old, new in BRAND_LEAD_VARIANTS.get(row["Page_ID"], []):
+        if old in body:
+            body = body.replace(old, new, 1)
     content, toc, faqs = build_body(body, prefix, row["H1"])
     trail = [("Home", "/"), ("Services", "/services/"), (row["Page_Name"], None)]
     schemas = [crumbs_schema(trail, row["Full_URL"]),
