@@ -1137,6 +1137,15 @@ def update_homepage():
         elif s == -1 and e == -1:
             # first run: wrap existing blocks
             pass
+
+    # ensure interior-page stylesheet is loaded
+    if "pages.css" not in html:
+        html = html.replace(
+            '<link rel="stylesheet" href="css/style.css">',
+            '<link rel="stylesheet" href="css/style.css">\n'
+            '  <link rel="stylesheet" href="css/pages.css">',
+            1,
+        )
     idx.write_text(html, encoding="utf-8")
 
 

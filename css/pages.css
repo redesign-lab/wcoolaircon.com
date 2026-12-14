@@ -88,6 +88,8 @@
     width:100%;justify-content:space-between;color:#eaf4fa;
     font-size:1.15rem;font-weight:700;padding:15px 4px;
   }
+  .nav__item:hover > .nav__link,.nav__link:hover{color:#fff}
+  .nav__link.is-active{color:var(--teal-300)}
   .nav__link.is-active{color:var(--teal-300)}
   .nav__item--plain .nav__link{display:flex}
   .mega{
