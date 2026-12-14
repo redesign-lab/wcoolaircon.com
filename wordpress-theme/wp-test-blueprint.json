@@ -1,0 +1,28 @@
+{
+  "login": true,
+  "steps": [
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "vfs",
+        "path": "/repo/wordpress-theme/wcool-aircon-1.0.0.zip"
+      }
+    },
+    {
+      "step": "activateTheme",
+      "themeFolderName": "wcool-aircon"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php';   $r = wcool_run_setup(''); file_put_contents('/repo/wp-test-report1.json', json_encode($r, JSON_PRETTY_PRINT));"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php';   $r = wcool_run_setup(''); file_put_contents('/repo/wp-test-report2.json', json_encode($r, JSON_PRETTY_PRINT));"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php';\n$v = array();\n$v['pages'] = count(get_posts(array('post_type'=>'page','numberposts'=>-1,'post_status'=>'publish','fields'=>'ids')));\n$v['front'] = (int) get_option('page_on_front');\n$v['show'] = get_option('show_on_front');\n$v['primary_menu'] = (bool) wp_get_nav_menu_object('Primary');\n$v['footer_menu'] = (bool) wp_get_nav_menu_object('Footer');\n$v['locations'] = get_theme_mod('nav_menu_locations');\n$v['primary_items'] = count((array) wp_get_nav_menu_items(wp_get_nav_menu_object('Primary')->term_id ?? 0));\n$v['footer_items'] = count((array) wp_get_nav_menu_items(wp_get_nav_menu_object('Footer')->term_id ?? 0));\n$v['logo'] = (int) get_theme_mod('custom_logo');\n$v['site_icon'] = (int) get_option('site_icon');\n$v['permalink'] = get_option('permalink_structure');\n$v['media_map'] = count((array) get_option('wcool_media_map'));\n$home = get_page_by_path('home');\nif ($home) {\n  $blocks = parse_blocks($home->post_content);\n  $ser = serialize_blocks($blocks);\n  $v['home_blocks'] = count($blocks);\n  $v['idempotent'] = ($ser === $home->post_content) ? 'SAME' : ('DIFF ser=' . strlen($ser) . ' src=' . strlen($home->post_content));\n  $v['home_h1'] = substr_count($home->post_content, '<h1');\n}\n$svc = get_page_by_path('aircon-servicing-singapore');\nif ($svc) {\n  $b = parse_blocks($svc->post_content);\n  $v['svc_blocks'] = count($b);\n  $v['svc_h1'] = substr_count($svc->post_content, '<h1');\n  $v['svc_raw_wp'] = (strpos($svc->post_content, '<!-- wp:') !== false && strpos($svc->post_content, '<p class=') === false) ? 'check' : 'ok';\n}\nfile_put_contents('/repo/wp-test-verify.json', json_encode($v, JSON_PRETTY_PRINT));"
+    }
+  ]
+}

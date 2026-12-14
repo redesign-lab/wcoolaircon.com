@@ -7,8 +7,8 @@ VERSION="$(grep -m1 'Version:' wcool-aircon/style.css | sed 's/Version:[[:space:
 OUT="wcool-aircon-${VERSION}.zip"
 
 rm -f "$OUT"
-# Zip the theme folder as <slug>/… (required by WP upload).
-(cd wcool-aircon && zip -qr "../${OUT}" . -x '*.DS_Store' -x '*/.git/*')
+# Zip WITH the slug folder (WP requires <slug>/style.css inside the archive).
+zip -qr "$OUT" wcool-aircon -x '*.DS_Store' -x 'wcool-aircon/.git/*'
 
 echo "Built: $(pwd)/${OUT}"
 unzip -l "$OUT" | tail -1
