@@ -174,3 +174,28 @@ function wcool_theme_color() {
 	echo '<meta name="theme-color" content="#05233b" />' . "\n";
 }
 add_action( 'wp_head', 'wcool_theme_color', 1 );
+
+/**
+ * Block editor scripts — spec list first, then registrations (no build step).
+ */
+function wcool_editor_assets() {
+	wp_enqueue_block_editor_script(
+		'wcool-blocks-spec',
+		WCOOL_URI . '/assets/js/blocks-specs.js',
+		array( 'wp-blocks' ),
+		WCOOL_VERSION
+	);
+	wp_enqueue_block_editor_script(
+		'wcool-blocks',
+		WCOOL_URI . '/assets/js/blocks.js',
+		array(
+			'wp-blocks',
+			'wp-element',
+			'wp-block-editor',
+			'wp-components',
+			'wcool-blocks-spec',
+		),
+		WCOOL_VERSION
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'wcool_editor_assets' );
