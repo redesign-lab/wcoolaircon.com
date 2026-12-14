@@ -16,10 +16,11 @@ $args = wp_parse_args(
 		'pg_class' => false,
 	)
 );
+get_header();
 ?>
 <main id="main">
 <?php if ( $args['pg_class'] ) : ?>
-	<div class="pg <?php echo esc_attr( $args['pg_class'] ); ?>">
+	<div class="<?php echo esc_attr( $args['pg_class'] ); ?>">
 <?php endif; ?>
 
 <?php the_content(); ?>
@@ -30,3 +31,4 @@ $args = wp_parse_args(
 
 <?php get_template_part( 'template-parts/talk' ); ?>
 </main>
+<?php get_footer(); ?>

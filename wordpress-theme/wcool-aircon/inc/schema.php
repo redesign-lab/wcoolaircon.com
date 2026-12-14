@@ -23,27 +23,41 @@ function wcool_schema_faqs( $post ) {
 	if ( ! $post ) {
 		return $faqs;
 	}
-	foreach ( parse_blocks( $post->post_content ) as $block ) {
+	$walk = function ( $blocks ) use ( &$walk ) {
+		$found = array();
+		foreach ( $blocks as $block ) {
+			if ( 'wcool/faq' === ( $block['blockName'] ?? '' ) ) {
+				$found[] = $block;
+				continue; // FAQPage max 1 block per branch.
+			}
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$found = array_merge( $found, $walk( $block['innerBlocks'] ) );
+			}
+		}
+		return $found;
+	};
+	foreach ( $walk( parse_blocks( $post->post_content ) ) as $block ) {
 		if ( 'wcool/faq' !== ( $block['blockName'] ?? '' ) ) {
 			continue;
 		}
 		$items = array();
+		$take  = function ( $q, $a ) use ( &$items ) {
+			if ( $q ) {
+				$items[] = array(
+					'name' => wp_strip_all_tags( $q ),
+					'text' => wp_strip_all_tags( $a ?? '' ),
+				);
+			}
+		};
 		if ( ! empty( $block['attrs']['items'] ) && is_array( $block['attrs']['items'] ) ) {
 			foreach ( $block['attrs']['items'] as $it ) {
-				if ( ! empty( $it['q'] ) ) {
-					$items[] = array(
-						'name' => wp_strip_all_tags( $it['q'] ),
-						'text' => wp_strip_all_tags( $it['a'] ?? '' ),
-					);
-				}
+				$take( $it['q'] ?? $it['question'] ?? '', $it['a'] ?? $it['answer'] ?? '' );
 			}
 		}
 		foreach ( ( $block['innerBlocks'] ?? array() ) as $inner ) {
-			if ( 'wcool/faq-item' === ( $inner['blockName'] ?? '' ) && ! empty( $inner['attrs']['q'] ) ) {
-				$items[] = array(
-					'name' => wp_strip_all_tags( $inner['attrs']['q'] ),
-					'text' => wp_strip_all_tags( $inner['attrs']['a'] ?? '' ),
-				);
+			if ( 'wcool/faq-item' === ( $inner['blockName'] ?? '' ) ) {
+				$at = $inner['attrs'] ?? array();
+				$take( $at['q'] ?? $at['question'] ?? '', $at['a'] ?? $at['answer'] ?? '' );
 			}
 		}
 		if ( $items ) {
@@ -130,7 +144,7 @@ function wcool_schema_print() {
 		foreach ( $pd['crumbs'] as $i => $c ) {
 			$url = $c['url'];
 			if ( $i < $n - 1 && $url ) {
-				$url = str_replace( WCOOL_DOMAIN, '', $url );
+				$url = str_replace( untrailingslashit( home_url() ), '', $url );
 			}
 			$li = array(
 				'@type'    => 'ListItem',

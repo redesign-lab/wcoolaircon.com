@@ -135,9 +135,9 @@ function wcool_meta_tags() {
 	if ( ! empty( $pd['meta'] ) ) {
 		printf( '<meta name="description" content="%s" />' . "\n", esc_attr( $pd['meta'] ) );
 	}
-	$robots = ! empty( $pd['noindex'] ) ? 'noindex, follow' : 'index, follow';
+	$robots = ! empty( $pd['noindex'] ) ? 'noindex,nofollow' : 'index,follow';
 	printf( '<meta name="robots" content="%s" />' . "\n", esc_attr( $robots ) );
-	printf( '<link rel="canonical" href="%s" />' . "\n", esc_url( home_url( add_query_arg( array() ) ) ) );
+	// Canonical is emitted by core (rel_canonical) — no duplicate here.
 }
 add_action( 'wp_head', 'wcool_meta_tags', 2 );
 

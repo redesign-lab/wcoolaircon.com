@@ -438,6 +438,61 @@ function wcool_sync_menu( $name, $tree ) {
  * @param string $title Attachment title.
  * @return int Attachment ID.
  */
+/**
+ * Resolve @image:file.jpg placeholders in serialized block content
+ * to Media Library attachment IDs + URLs.
+ *
+ * @param string $content Post content.
+ * @param array  $map     Basename => attachment ID.
+ * @return string Content with resolved image attrs.
+ */
+function wcool_resolve_images( $content, $map ) {
+	if ( false === strpos( $content, '@image:' ) || empty( $map ) ) {
+		return $content;
+	}
+	return preg_replace_callback(
+		'/(<!-- wp:[a-z0-9\/-]+ )(.*?)(\/?-->)/s',
+		function ( $m ) use ( $map ) {
+			if ( false === strpos( $m[2], '@image:' ) ) {
+				return $m[0];
+			}
+			$attrs = json_decode( trim( $m[2] ), true );
+			if ( ! is_array( $attrs ) ) {
+				return $m[0];
+			}
+			$resolve = static function ( $node ) use ( &$resolve, $map ) {
+				if ( ! is_array( $node ) ) {
+					return $node;
+				}
+				$att_from_here = 0;
+				foreach ( $node as $k => $v ) {
+					if ( is_string( $v ) && 0 === strpos( $v, '@image:' ) ) {
+						$base = substr( $v, 7 );
+						if ( ! isset( $map[ $base ] ) ) {
+							continue;
+						}
+						$att_id = (int) $map[ $base ];
+						$url    = wp_get_attachment_url( $att_id );
+						if ( $url ) {
+							$node[ $k ]    = $url;
+							$att_from_here = $att_id;
+						}
+					} else {
+						$node[ $k ] = $resolve( $v );
+					}
+				}
+				if ( $att_from_here && isset( $node['imageId'] ) && ! (int) $node['imageId'] ) {
+					$node['imageId'] = $att_from_here;
+				}
+				return $node;
+			};
+			$attrs = $resolve( $attrs );
+			return $m[1] . wp_json_encode( $attrs ) . ' ' . $m[3];
+		},
+		$content
+	);
+}
+
 function wcool_import_image( $file, $title ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -493,7 +548,11 @@ function wcool_run_setup( $force ) {
 
 	// 2) Media (photos, brand logos, logos, favicon).
 	try {
-		$images = glob( WCOOL_DIR . '/assets/images/*.{png,jpg,jpeg,webp,svg,gif}', GLOB_BRACE );
+		$images = array();
+		foreach ( array( 'png', 'jpg', 'jpeg', 'webp', 'svg', 'gif' ) as $ext ) {
+			$images = array_merge( $images, (array) glob( WCOOL_DIR . '/assets/images/*.' . $ext ) );
+		}
+		sort( $images );
 		foreach ( $images as $img ) {
 			wcool_import_image( $img, ucwords( str_replace( array( '-', '_' ), ' ', pathinfo( $img, PATHINFO_FILENAME ) ) ) );
 			$report['media']++;
@@ -524,6 +583,7 @@ function wcool_run_setup( $force ) {
 	}
 
 	// 4) Pages from content/*.html.
+	$media_map     = get_option( 'wcool_media_map', array() );
 	$content_files = glob( WCOOL_DIR . '/content/*.html' );
 	sort( $content_files );
 	foreach ( $content_files as $file ) {
@@ -547,7 +607,7 @@ function wcool_run_setup( $force ) {
 				'post_status'  => 'publish',
 				'post_title'   => $title,
 				'post_name'    => $slug,
-				'post_content' => wp_slash( file_get_contents( $file ) ),
+				'post_content' => wp_slash( wcool_resolve_images( file_get_contents( $file ), $media_map ) ),
 			);
 
 			if ( $existing ) {

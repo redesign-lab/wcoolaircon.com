@@ -16,6 +16,7 @@
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main">Skip to content</a>
 
+<?php if ( is_front_page() ) : ?>
 <div class="topbar">
 	<div class="container topbar__inner">
 		<p class="topbar__item">
@@ -34,6 +35,7 @@
 		</div>
 	</div>
 </div>
+<?php endif; ?>
 
 <header class="header" id="top">
 	<div class="container header__inner">
