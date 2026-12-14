@@ -29,7 +29,7 @@ function wcool_img( $attrs, $class = '', $extra = array() ) {
 		'class' => $class,
 		'alt'   => $alt,
 	);
-	if ( 'hero-img' === $class ) {
+	if ( 'hero-img' === $class || isset( $extra['fetchpriority'] ) ) {
 		$atts['fetchpriority'] = 'high';
 		$atts['loading']       = 'eager';
 	} else {
@@ -46,11 +46,11 @@ function wcool_img( $attrs, $class = '', $extra = array() ) {
 	if ( ! $url ) {
 		return '';
 	}
-	$extra_html = '';
-	foreach ( $extra as $k => $v ) {
-		$extra_html .= ' ' . esc_attr( $k ) . '="' . esc_attr( $v ) . '"';
+	$out = '<img src="' . esc_url( $url ) . '"';
+	foreach ( $atts as $k => $v ) {
+		$out .= ' ' . esc_attr( $k ) . '="' . esc_attr( $v ) . '"';
 	}
-	return '<img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" class="' . esc_attr( $class ) . '" loading="lazy"' . $extra_html . ' />';
+	return $out . ' />';
 }
 
 /**
@@ -77,13 +77,28 @@ function wcool_btn( $b ) {
 }
 
 /**
+ * Normalize the render callback's third argument: modern WP passes a
+ * WP_Block object; older paths pass the parsed block array.
+ *
+ * @param WP_Block|array $block Block object or parsed block.
+ * @return array Parsed block array.
+ */
+function wcool_block_arr( $block ) {
+	if ( $block instanceof WP_Block ) {
+		return $block->parsed_block;
+	}
+	return is_array( $block ) ? $block : array();
+}
+
+/**
  * Render all inner blocks of the current block.
  *
- * @param array $block Parsed block.
+ * @param WP_Block|array $block Block object or parsed block.
  * @return string
  */
 function wcool_inner( $block ) {
-	$out = '';
+	$block = wcool_block_arr( $block );
+	$out   = '';
 	if ( empty( $block['innerBlocks'] ) ) {
 		return $out;
 	}
@@ -135,7 +150,7 @@ function wcool_render_hero( $attrs ) {
 	$actions = isset( $attrs['actions'] ) ? $attrs['actions'] : array();
 	$facts   = isset( $attrs['facts'] ) ? $attrs['facts'] : array();
 	$out     = '<section class="hero" aria-label="Introduction">';
-	$out    .= '<div class="hero__media" aria-hidden="true">' . wcool_img( $attrs, 'img' ) . '</div>';
+	$out    .= '<div class="hero__media" aria-hidden="true">' . wcool_img( $attrs, 'img', array( 'fetchpriority' => 'high' ) ) . '</div>';
 	$out    .= '<div class="hero__scrim" aria-hidden="true"></div>';
 	$out    .= '<div class="container hero__content">';
 	if ( ! empty( $attrs['kicker'] ) ) {
@@ -228,6 +243,9 @@ function wcool_render_page_hero( $attrs ) {
 			. esc_html( $attrs['eyebrow'] ) . '</p>';
 	}
 	$out .= '<h1 class="pg-hero__title">' . wp_kses_post( $attrs['title'] ?? '' ) . '</h1>';
+	if ( ! empty( $attrs['badge'] ) ) {
+		$out .= '<span class="pg-hero__badge">' . esc_html( $attrs['badge'] ) . '</span>';
+	}
 	if ( ! empty( $attrs['lede'] ) ) {
 		$out .= '<p class="pg-hero__lede">' . wp_kses_post( $attrs['lede'] ) . '</p>';
 	}
@@ -304,7 +322,7 @@ function wcool_render_about_split( $attrs ) {
 /**
  * Generic <section> wrapper around inner blocks (className = static classes).
  */
-function wcool_render_section( $attrs, $block ) {
+function wcool_render_section( $attrs, $content, $block ) {
 	$class = isset( $attrs['className'] ) ? trim( $attrs['className'] ) : 'content-sec';
 	$id    = ! empty( $attrs['id'] ) ? ' id="' . esc_attr( $attrs['id'] ) . '"' : '';
 	return '<section class="' . esc_attr( $class ) . '"' . $id . '>' . wcool_inner( $block ) . '</section>';
@@ -501,8 +519,9 @@ function wcool_render_table( $attrs ) {
 /**
  * Generic inner wrapper — per-block class map.
  */
-function wcool_render_inner_wrapper( $attrs, $block ) {
-	$map = array(
+function wcool_render_inner_wrapper( $attrs, $content, $block ) {
+	$block = wcool_block_arr( $block );
+	$map   = array(
 		'wcool/card-grid'   => array( 'div', 'dir-grid' ),
 		'wcool/steps'       => array( 'ol', 'steps' ),
 		'wcool/value-grid'  => array( 'ol', 'why__grid' ),
@@ -570,7 +589,7 @@ function wcool_render_value_item( $attrs ) {
 /**
  * FAQ list — details/summary everywhere (homepage + page variants).
  */
-function wcool_render_faq( $attrs, $block ) {
+function wcool_render_faq( $attrs, $content, $block ) {
 	$variant = $attrs['variant'] ?? 'page';
 	$list    = '';
 	if ( 'page' === $variant ) {
@@ -629,7 +648,7 @@ function wcool_render_price_cell( $attrs ) {
 /**
  * Related strip.
  */
-function wcool_render_related( $attrs, $block ) {
+function wcool_render_related( $attrs, $content, $block ) {
 	$out  = '<section class="related">';
 	$out .= '<div class="container">';
 	$out .= '<header class="related__head"><p class="kicker"><span class="kicker__line"></span>'
@@ -652,7 +671,7 @@ function wcool_render_rel_card( $attrs ) {
 /**
  * Chip list (chip-wall / areas chips / brand chips).
  */
-function wcool_render_chip_list( $attrs, $block ) {
+function wcool_render_chip_list( $attrs, $content, $block ) {
 	$variant = $attrs['variant'] ?? 'chips';
 
 	if ( 'brandbar' === $variant ) {
@@ -785,6 +804,7 @@ function wcool_render_solutions_panels( $attrs ) {
 			'label'   => $attrs['propsLabel'] ?? '',
 			'variant' => 'chips',
 		),
+		'',
 		array(
 			'innerBlocks' => array_map(
 				function ( $c ) {
@@ -948,7 +968,8 @@ function wcool_render_brand_marquee( $attrs ) {
  * Page layout: article (all inner blocks except the sidebar card) + aside.
  * TOC is built from the rendered article headings (static parity).
  */
-function wcool_render_layout( $attrs, $block ) {
+function wcool_render_layout( $attrs, $content, $block ) {
+	$block    = wcool_block_arr( $block );
 	$has_side = ! array_key_exists( 'hasSide', $attrs ) || ! empty( $attrs['hasSide'] );
 	$article  = '';
 	$side     = '';
@@ -1000,13 +1021,72 @@ function wcool_build_toc( $article_html ) {
 /**
  * Sidebar card (price teaser + CTA). TOC is added by wcool_render_layout.
  */
+function wcool_toc_items() {
+	$post = get_post();
+	if ( ! $post ) {
+		return array();
+	}
+	$items = array();
+	$walk  = function ( $blocks ) use ( &$walk, &$items ) {
+		foreach ( $blocks as $b ) {
+			if ( 'wcool/section' === ( $b['blockName'] ?? '' ) && ! empty( $b['attrs']['id'] ) ) {
+				$title = '';
+				foreach ( ( $b['innerBlocks'] ?? array() ) as $in ) {
+					if ( 'core/heading' === ( $in['blockName'] ?? '' ) ) {
+						if ( preg_match( '/<h[23][^>]*>(.*?)<\/h[23]>/s', $in['innerHTML'] ?? '', $m ) ) {
+							$title = trim( wp_strip_all_tags( $m[1] ) );
+						}
+						break;
+					}
+				}
+				if ( $title ) {
+					$items[] = array(
+						'id'    => (string) $b['attrs']['id'],
+						'title' => $title,
+					);
+				}
+			}
+			if ( ! empty( $b['innerBlocks'] ) ) {
+				$walk( $b['innerBlocks'] );
+			}
+		}
+	};
+	$walk( parse_blocks( $post->post_content ) );
+	return $items;
+}
+
 function wcool_render_sidebar( $attrs ) {
 	$out = '';
+	if ( ! empty( $attrs['office'] ) ) {
+		$o   = (array) $attrs['office'];
+		$out .= '<div class="side__card">';
+		$out .= '<span class="side__label">' . esc_html( $o['label'] ?? '' ) . '</span>';
+		if ( ! empty( $o['text'] ) ) {
+			$out .= '<p>' . esc_html( $o['text'] ) . '</p>';
+		}
+		foreach ( (array) ( $o['buttons'] ?? array() ) as $b ) {
+			$variant = ( 'ghost-dark' === ( $b['variant'] ?? '' ) ) ? 'ghost-dark' : 'navy';
+			$out    .= '<a class="btn btn--' . $variant . '" href="' . esc_url( $b['url'] ?? '' ) . '">'
+				. esc_html( $b['text'] ?? '' ) . '</a>';
+		}
+		$out .= '</div>';
+		return $out;
+	}
+	if ( ! empty( $attrs['toc'] ) ) {
+		$toc = wcool_toc_items();
+		if ( $toc ) {
+			$out .= '<details class="side__toc" open><summary>' . esc_html__( 'On this page', 'wcool-aircon' ) . '</summary><ul>';
+			foreach ( $toc as $it ) {
+				$out .= '<li><a href="#' . esc_attr( $it['id'] ) . '">' . esc_html( $it['title'] ) . '</a></li>';
+			}
+			$out .= '</ul></details>';
+		}
+	}
 	if ( ! empty( $attrs['priceTitle'] ) || ! empty( $attrs['priceRows'] ) ) {
 		$out .= '<div class="side__price">';
 		$out .= '<span class="side__label">' . esc_html( $attrs['priceTitle'] ?? __( 'Rate guide', 'wcool-aircon' ) ) . '</span>';
 		foreach ( (array) ( $attrs['priceRows'] ?? array() ) as $row ) {
-			$out .= '<p class="p">' . wp_kses_post( $row ) . '</p>';
+			$out .= '<p>' . wp_kses_post( $row ) . '</p>';
 		}
 		if ( ! empty( $attrs['priceLink']['url'] ) ) {
 			$out .= '<a class="btn btn--outline" href="' . esc_url( $attrs['priceLink']['url'] ) . '">'
@@ -1018,7 +1098,7 @@ function wcool_render_sidebar( $attrs ) {
 	$out .= '<span class="side__label">' . esc_html__( 'Need this service?', 'wcool-aircon' ) . '</span>';
 	$out .= wcool_btn(
 		array(
-			'text'    => __( 'Call now', 'wcool-aircon' ),
+			'text'    => 'Call ' . WCOOL_PHONE,
 			'url'     => 'tel:' . WCOOL_TEL,
 			'variant' => 'teal',
 			'icon'    => 'phone',
@@ -1026,7 +1106,7 @@ function wcool_render_sidebar( $attrs ) {
 	);
 	$out .= wcool_btn(
 		array(
-			'text'    => __( 'WhatsApp', 'wcool-aircon' ),
+			'text'    => __( 'WhatsApp us', 'wcool-aircon' ),
 			'url'     => WCOOL_WA_URL,
 			'variant' => 'navy',
 			'icon'    => 'wa',

@@ -61,6 +61,7 @@ function wcool_block_specs() {
 					'crumbs'  => array( 'type' => 'array', 'default' => array() ),
 					'eyebrow' => array( 'type' => 'string' ),
 					'title'   => array( 'type' => 'string' ),
+					'badge'   => array( 'type' => 'string' ),
 					'lede'    => array( 'type' => 'string' ),
 					'actions' => array( 'type' => 'array', 'default' => array() ),
 				),
@@ -425,7 +426,8 @@ function wcool_block_specs() {
 				'priceTitle' => array( 'type' => 'string' ),
 				'priceRows'  => array( 'type' => 'array', 'default' => array() ),
 				'priceLink'  => array( 'type' => 'object' ),
-				'toc'        => array( 'type' => 'boolean', 'default' => true ),
+				'toc'        => array( 'type' => 'boolean', 'default' => false ),
+				'office'     => array( 'type' => 'object' ),
 			),
 		),
 		'wcool/enquiry-form' => array(

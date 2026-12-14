@@ -51,6 +51,9 @@ window.WCOOL_BLOCKS = {
             "title": {
                 "type": "string"
             },
+            "badge": {
+                "type": "string"
+            },
             "lede": {
                 "type": "string"
             },
@@ -526,6 +529,10 @@ window.WCOOL_BLOCKS = {
             "accent": {
                 "type": "boolean",
                 "default": false
+            },
+            "current": {
+                "type": "boolean",
+                "default": false
             }
         },
         "inner": false
@@ -658,7 +665,10 @@ window.WCOOL_BLOCKS = {
             },
             "toc": {
                 "type": "boolean",
-                "default": true
+                "default": false
+            },
+            "office": {
+                "type": "object"
             }
         },
         "inner": false
