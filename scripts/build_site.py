@@ -772,6 +772,53 @@ def brand_strip(prefix, current_id=""):
 </div>"""
 
 
+BRAND_LOGOS = [
+    ("daikin", "Daikin", "/daikin-aircon-servicing/"),
+    ("mitsubishi-electric", "Mitsubishi Electric", "/mitsubishi-electric-aircon-servicing/"),
+    ("mitsubishi-heavy", "Mitsubishi Heavy Industries", "/mitsubishi-heavy-industries-aircon-servicing/"),
+    ("panasonic", "Panasonic", "/panasonic-aircon-servicing/"),
+    ("toshiba", "Toshiba", "/toshiba-aircon-servicing/"),
+    ("midea", "Midea", "/midea-aircon-servicing/"),
+    ("fujitsu", "Fujitsu", "/fujitsu-aircon-servicing/"),
+]
+
+
+def _png_size(path):
+    import struct
+    try:
+        with open(path, "rb") as f:
+            data = f.read(26)
+        if data[:8] != b"\x89PNG\r\n\x1a\n":
+            return (0, 0)
+        return struct.unpack(">II", data[16:24])
+    except OSError:
+        return (0, 0)
+
+
+def brand_marquee_html(prefix):
+    """Auto-scrolling strip of original brand logos (homepage + service pages)."""
+    def seq(dup=False):
+        items = []
+        for slug, name, url in BRAND_LOGOS:
+            h, _ = rel(url, prefix)
+            w, hgt = _png_size(ROOT / "assets/logo/brands" / f"{slug}.png")
+            alt = "" if dup else f' alt="{name}"'
+            aria = ' aria-hidden="true"' if dup else ""
+            tab = ' tabindex="-1"' if dup else ""
+            items.append(
+                f'<a class="brandmq__item" href="{h}"{tab}{aria}>'
+                f'<img src="{prefix}assets/logo/brands/{slug}.png"{alt} '
+                f'width="{w}" height="{hgt}" loading="lazy"></a>')
+        dup_attr = ' aria-hidden="true"' if dup else ""
+        return f'<div class="brandmq__seq"{dup_attr}>{"".join(items)}</div>'
+
+    return f'''<section class="brandmq" aria-label="Brands we service and install">
+  <div class="brandmq__viewport">
+    <div class="brandmq__track">{seq()}{seq(dup=True)}</div>
+  </div>
+</section>'''
+
+
 # --- individual page builders -------------------------------------------
 
 def page_service(row, prefix):
@@ -795,6 +842,7 @@ def page_service(row, prefix):
     # strip the leading lede from content if present (hero has none) — keep in content
     main = f"""<div class="pg pg--service">
   {hero}
+  {brand_marquee_html(prefix)}
   <div class="container pg__layout">
     <article class="pg__main prose">{content}</article>
     {sidebar_html(prefix, toc, row)}
@@ -850,6 +898,7 @@ def page_hub(row, prefix):
                      lede=intro, trail=trail)
     main = f"""<div class="pg pg--hub">
   {hero}
+  {brand_marquee_html(prefix)}
   <div class="container pg__wide prose">
     {"".join(panels)}
   </div>

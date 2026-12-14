@@ -494,3 +494,44 @@
 
 /* focus visibility for mega buttons */
 .nav__link:focus-visible{outline-offset:2px}
+
+
+/* --------------------------------------------------------------------------
+   BRAND LOGO MARQUEE (original transparent logos, auto-scroll)
+   -------------------------------------------------------------------------- */
+.brandmq{
+  background:var(--white);border-bottom:1px solid var(--line);
+  padding:22px 0;overflow:hidden;
+}
+.brandmq__viewport{overflow:hidden}
+.brandmq__track{
+  display:flex;width:max-content;
+  animation:brandmq-scroll 40s linear infinite;
+  will-change:transform;
+}
+.brandmq__seq{
+  display:flex;align-items:center;
+  gap:clamp(38px,5.5vw,76px);
+  padding-right:clamp(38px,5.5vw,76px);
+}
+.brandmq__item{
+  flex:none;display:flex;align-items:center;
+  opacity:.94;transition:opacity .25s var(--ease),transform .25s var(--ease);
+}
+.brandmq__item:hover{opacity:1;transform:translateY(-2px)}
+.brandmq__item img{
+  display:block;width:auto;height:auto;
+  max-height:clamp(26px,3.6vw,42px);
+  max-width:min(46vw,210px);
+  object-fit:contain;
+}
+@keyframes brandmq-scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.brandmq:hover .brandmq__track,
+.brandmq:focus-within .brandmq__track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .brandmq__track{animation:none}
+  .brandmq__viewport{overflow-x:auto}
+}
