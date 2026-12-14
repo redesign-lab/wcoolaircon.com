@@ -803,3 +803,60 @@
 
 /* --- compare sections keep a touch more breathing room --- */
 .sec--compare > .vs__caption{margin-top:-.3em}
+
+/* ==========================================================================
+   HEADER CTA TRIO — phone text + WhatsApp icon square + Book Now
+   ========================================================================== */
+.header__phone{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 4px;border-radius:8px;
+  transition:color .2s var(--ease);
+}
+.header__phone .ico{
+  width:21px;height:21px;flex:none;stroke:var(--teal-500);
+}
+.header__phone span{
+  font-family:var(--font-display);font-weight:800;font-size:1.04rem;
+  letter-spacing:-.01em;color:var(--btn-navy);white-space:nowrap;
+}
+.header__phone:hover span{color:var(--teal-600)}
+.btn--wa-icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;padding:0;flex:none;
+  background:#fff;border:1.5px solid var(--line-strong);
+  border-radius:10px;color:var(--btn-navy);
+}
+.btn--wa-icon .ico{width:21px;height:21px;stroke:currentColor}
+.btn--wa-icon:hover{
+  border-color:var(--teal-500);color:var(--teal-600);
+  background:#fff;transform:translateY(-2px);
+}
+@media (min-width:1024px) and (max-width:1239.98px){
+  .header__phone{display:none}
+}
+/* nav CTA spacing on desktop */
+.nav__cta{gap:12px}
+
+/* mobile: call pill hugs the burger on the right */
+@media (max-width:1023.98px){
+  .header__callbtn{margin-left:auto}
+  /* drawer CTA: phone row on top, WA square + Book Now below */
+  .nav__cta{
+    flex-direction:row;flex-wrap:wrap;gap:10px;margin-top:26px;
+  }
+  .nav__cta .header__phone{
+    display:inline-flex;flex-basis:100%;justify-content:center;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+    border-radius:10px;padding:13px 16px;min-height:50px;color:#fff;
+  }
+  .nav__cta .header__phone span{display:inline;color:#fff;font-size:1.05rem}
+  .nav__cta .header__phone .ico{stroke:var(--teal-300)}
+  .nav__cta .header__phone:hover span{color:var(--teal-300)}
+  .nav__cta .btn--wa-icon{
+    width:50px;height:50px;flex:none;
+    background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3);
+    color:#fff;
+  }
+  .nav__cta .btn--wa-icon:hover{background:rgba(255,255,255,.14);color:#fff}
+  .nav__cta .btn--teal{flex:1;min-height:50px;font-size:1rem}
+}

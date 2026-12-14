@@ -646,8 +646,9 @@ def header_html(prefix, active_group=""):
         <li class="nav__item nav__item--plain">{nav_link("/about-us/", "About", prefix, active=abt_active)}</li>
       </ul>
       <div class="nav__cta">
-        <a class="btn btn--teal nav__call" href="tel:{PHONE_TEL}">{PHONE_ICON}<span>Call Now</span></a>
-        <a class="btn btn--navy" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp us">{WA_ICON}<span>WhatsApp</span></a>
+        <a class="header__phone" href="tel:{PHONE_TEL}">{PHONE_ICON}<span>{PHONE_PRETTY}</span></a>
+        <a class="btn btn--wa-icon" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp us">{WA_ICON}</a>
+        <a class="btn btn--teal" href="{booking_h}">Book Now</a>
       </div>
     </nav>
     <a class="btn btn--teal header__callbtn" href="tel:{PHONE_TEL}" aria-label="Call {PHONE_PRETTY}">{PHONE_ICON}<span>Call Now</span></a>
