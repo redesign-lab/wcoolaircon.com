@@ -38,6 +38,7 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon company singapore',
 				'pg_class' => 'pg pg--info pg--about',
 				'og_image' => '/assets/images/hero.jpg',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'About Us', 'url' => '')),
 			),
 			'/aircon-chemical-overhaul-singapore/' => array(
 				'seo_title' => 'Aircon Chemical Overhaul Singapore | Full Dismantle Clean | W COOL',
@@ -48,6 +49,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon chemical overhaul singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Chemical Overhaul',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Chemical Overhaul', 'url' => '')),
 			),
 			'/aircon-chemical-wash-singapore/' => array(
 				'seo_title' => 'Aircon Chemical Wash Singapore | S$88/Unit, When You Need It | W COOL',
@@ -58,6 +61,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon chemical wash singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Chemical Wash',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Chemical Wash', 'url' => '')),
 			),
 			'/aircon-condenser-cleaning-singapore/' => array(
 				'seo_title' => 'Aircon Condenser Cleaning Singapore | Outdoor Unit Care | W COOL',
@@ -68,6 +73,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon condenser cleaning singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Condenser Cleaning',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Condenser Cleaning', 'url' => '')),
 			),
 			'/aircon-gas-leak-repair-singapore/' => array(
 				'seo_title' => 'Aircon Gas Leak Repair Singapore | Find & Fix the Leak | W COOL',
@@ -78,6 +85,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon gas leak repair',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Refrigerant Leak Diagnosis',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Refrigerant Leak Diagnosis', 'url' => '')),
 			),
 			'/aircon-gas-top-up-singapore/' => array(
 				'seo_title' => 'Aircon Gas Top-Up Singapore | Leak Check First | R32, R410A, R22',
@@ -88,6 +97,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon gas top up singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Gas Top-Up',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Gas Top-Up', 'url' => '')),
 			),
 			'/aircon-installation-cost-singapore/' => array(
 				'seo_title' => 'Aircon Installation Cost Singapore 2026 | HDB & Condo Guide',
@@ -98,6 +109,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon installation cost singapore',
 				'pg_class' => 'pg pg--pricing',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon pricing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Pricing', 'url' => ''), array('label' => 'Aircon Installation Cost Guide', 'url' => '')),
 			),
 			'/aircon-installation-singapore/' => array(
 				'seo_title' => 'Aircon Installation Singapore | HDB, Condo & Landed | W COOL',
@@ -108,6 +121,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon installation singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Installation',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Installation', 'url' => '')),
 			),
 			'/aircon-maintenance-singapore/' => array(
 				'seo_title' => 'Aircon Maintenance Singapore | Preventive Plans | W COOL AIRCON',
@@ -118,6 +133,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon maintenance singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Maintenance',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Maintenance', 'url' => '')),
 			),
 			'/aircon-parts-replacement-singapore/' => array(
 				'seo_title' => 'Aircon Parts Replacement Singapore | PCB, Fan Motor & More | W COOL',
@@ -128,6 +145,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon parts replacement singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Parts Replacement',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Parts Replacement', 'url' => '')),
 			),
 			'/aircon-piping-installation-singapore/' => array(
 				'seo_title' => 'Aircon Piping Installation Singapore | Copper Piping & Trunking | W COOL',
@@ -138,6 +157,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon piping installation singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Piping Installation',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Piping Installation', 'url' => '')),
 			),
 			'/aircon-repair-singapore/' => array(
 				'seo_title' => 'Aircon Repair Singapore | Diagnosis-First Repairs | W COOL AIRCON',
@@ -148,6 +169,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon repair singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Repair',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Repair', 'url' => '')),
 			),
 			'/aircon-replacement-singapore/' => array(
 				'seo_title' => 'Aircon Replacement Singapore | When Replacement Beats Repair | W COOL',
@@ -158,6 +181,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon replacement singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Replacement',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Replacement', 'url' => '')),
 			),
 			'/aircon-servicing-ang-mo-kio/' => array(
 				'seo_title' => 'Aircon Servicing Ang Mo Kio | W COOL AIRCON Singapore',
@@ -168,6 +193,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing ang mo kio',
 				'pg_class' => 'pg pg--location',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Areas we serve', 'url' => ''), array('label' => 'Aircon Servicing Ang Mo Kio', 'url' => '')),
 			),
 			'/aircon-servicing-bedok/' => array(
 				'seo_title' => 'Aircon Servicing Bedok | W COOL AIRCON Singapore',
@@ -178,6 +205,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing bedok',
 				'pg_class' => 'pg pg--location',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Areas we serve', 'url' => ''), array('label' => 'Aircon Servicing Bedok', 'url' => '')),
 			),
 			'/aircon-servicing-clementi/' => array(
 				'seo_title' => 'Aircon Servicing Clementi | W COOL AIRCON Singapore',
@@ -188,6 +217,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing clementi',
 				'pg_class' => 'pg pg--location',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Areas we serve', 'url' => ''), array('label' => 'Aircon Servicing Clementi', 'url' => '')),
 			),
 			'/aircon-servicing-hougang/' => array(
 				'seo_title' => 'Aircon Servicing Hougang | W COOL AIRCON Singapore',
@@ -198,6 +229,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing hougang',
 				'pg_class' => 'pg pg--location',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Areas we serve', 'url' => ''), array('label' => 'Aircon Servicing Hougang', 'url' => '')),
 			),
 			'/aircon-servicing-jurong/' => array(
 				'seo_title' => 'Aircon Servicing Jurong | W COOL AIRCON Singapore',
@@ -208,6 +241,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing jurong',
 				'pg_class' => 'pg pg--location',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Areas we serve', 'url' => ''), array('label' => 'Aircon Servicing Jurong', 'url' => '')),
 			),
 			'/aircon-servicing-price/' => array(
 				'seo_title' => 'Aircon Servicing Price Singapore | Full Rate Card | W COOL',
@@ -218,6 +253,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing price singapore',
 				'pg_class' => 'pg pg--pricing',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon pricing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Pricing', 'url' => ''), array('label' => 'Aircon Servicing Price & Packages', 'url' => '')),
 			),
 			'/aircon-servicing-sengkang-punggol/' => array(
 				'seo_title' => 'Aircon Servicing Sengkang & Punggol | W COOL AIRCON Singapore',
@@ -228,6 +265,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing sengkang',
 				'pg_class' => 'pg pg--location',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Areas we serve', 'url' => ''), array('label' => 'Aircon Servicing Sengkang & Punggol', 'url' => '')),
 			),
 			'/aircon-servicing-singapore/' => array(
 				'seo_title' => 'Aircon Servicing Singapore | From S$42/Unit Incl. GST | W COOL AIRCON',
@@ -238,6 +277,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Servicing', 'url' => '')),
 			),
 			'/aircon-servicing-tampines/' => array(
 				'seo_title' => 'Aircon Servicing Tampines | W COOL AIRCON Singapore',
@@ -248,6 +289,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing tampines',
 				'pg_class' => 'pg pg--location',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Areas we serve', 'url' => ''), array('label' => 'Aircon Servicing Tampines', 'url' => '')),
 			),
 			'/aircon-servicing-toa-payoh-novena/' => array(
 				'seo_title' => 'Aircon Servicing Toa Payoh & Novena | W COOL AIRCON Singapore',
@@ -258,6 +301,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing toa payoh',
 				'pg_class' => 'pg pg--location',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Areas we serve', 'url' => ''), array('label' => 'Aircon Servicing Toa Payoh & Novena', 'url' => '')),
 			),
 			'/aircon-servicing-woodlands/' => array(
 				'seo_title' => 'Aircon Servicing Woodlands | W COOL AIRCON Singapore',
@@ -268,6 +313,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing woodlands',
 				'pg_class' => 'pg pg--location',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Areas we serve', 'url' => ''), array('label' => 'Aircon Servicing Woodlands', 'url' => '')),
 			),
 			'/aircon-servicing-yishun/' => array(
 				'seo_title' => 'Aircon Servicing Yishun | W COOL AIRCON Singapore',
@@ -278,6 +325,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing yishun',
 				'pg_class' => 'pg pg--location',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Areas we serve', 'url' => ''), array('label' => 'Aircon Servicing Yishun', 'url' => '')),
 			),
 			'/aircon-troubleshooting-singapore/' => array(
 				'seo_title' => 'Aircon Troubleshooting Singapore | Professional Fault-Finding | W COOL',
@@ -288,6 +337,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon troubleshooting singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Troubleshooting',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Troubleshooting', 'url' => '')),
 			),
 			'/aircon-water-leakage-repair-singapore/' => array(
 				'seo_title' => 'Aircon Water Leakage Repair Singapore | Root-Cause Fixes | W COOL',
@@ -298,6 +349,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon leaking water repair singapore',
 				'pg_class' => 'pg pg--service',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Aircon Water Leakage Repair',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Aircon Water Leakage Repair', 'url' => '')),
 			),
 			'/blog/' => array(
 				'seo_title' => 'Aircon Guides & Tips Singapore | W COOL AIRCON Blog',
@@ -308,6 +361,7 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon tips singapore',
 				'pg_class' => 'pg pg--blog',
 				'og_image' => '/assets/images/hero.jpg',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Blog & Resource Hub', 'url' => '')),
 			),
 			'/booking/' => array(
 				'seo_title' => 'Book Aircon Service or Request a Quote | W COOL AIRCON',
@@ -318,6 +372,7 @@ function wcool_page_data() {
 				'primary_keyword' => 'book aircon servicing singapore',
 				'pg_class' => 'pg pg--info pg--booking',
 				'og_image' => '/assets/images/hero.jpg',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Booking / Request a Quote', 'url' => '')),
 			),
 			'/cassette-aircon-servicing-singapore/' => array(
 				'seo_title' => 'Cassette Aircon Servicing Singapore | Ceiling Cassette Specialists',
@@ -328,6 +383,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'cassette aircon servicing singapore',
 				'pg_class' => 'pg pg--solutions',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Cassette Aircon Services',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Commercial', 'url' => ''), array('label' => 'Cassette Aircon Services', 'url' => '')),
 			),
 			'/commercial-aircon-maintenance-contract/' => array(
 				'seo_title' => 'Aircon Maintenance Contract Singapore | Residential & Commercial | W COOL',
@@ -338,6 +395,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon maintenance contract singapore',
 				'pg_class' => 'pg pg--solutions',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Commercial Maintenance Contracts',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Commercial', 'url' => ''), array('label' => 'Commercial Maintenance Contracts', 'url' => '')),
 			),
 			'/commercial-aircon-servicing-singapore/' => array(
 				'seo_title' => 'Commercial Aircon Servicing Singapore | Offices, F&B & Retail | W COOL',
@@ -348,6 +407,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'commercial aircon servicing singapore',
 				'pg_class' => 'pg pg--solutions',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Commercial Aircon Services',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Commercial', 'url' => ''), array('label' => 'Commercial Aircon Services', 'url' => '')),
 			),
 			'/condo-aircon-servicing/' => array(
 				'seo_title' => 'Condo Aircon Servicing & Installation Singapore | W COOL AIRCON',
@@ -358,6 +419,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'condo aircon servicing',
 				'pg_class' => 'pg pg--solutions',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Condo Aircon Services',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Residential', 'url' => ''), array('label' => 'Condo Aircon Services', 'url' => '')),
 			),
 			'/contact-us/' => array(
 				'seo_title' => 'Contact W COOL AIRCON | Call or WhatsApp for Aircon Service',
@@ -368,6 +431,7 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing contact singapore',
 				'pg_class' => 'pg pg--info pg--contact',
 				'og_image' => '/assets/images/hero.jpg',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Contact Us', 'url' => '')),
 			),
 			'/daikin-aircon-servicing/' => array(
 				'seo_title' => 'Daikin Aircon Servicing Singapore | W COOL AIRCON',
@@ -378,6 +442,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'daikin aircon servicing',
 				'pg_class' => 'pg pg--brand',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Daikin Aircon Servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Daikin Aircon Servicing', 'url' => '')),
 			),
 			'/ducted-aircon-services-singapore/' => array(
 				'seo_title' => 'Ducted Aircon Servicing Singapore | Concealed System Experts | W COOL',
@@ -388,6 +454,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'ducted aircon servicing singapore',
 				'pg_class' => 'pg pg--solutions',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Ducted Aircon Services',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Commercial', 'url' => ''), array('label' => 'Ducted Aircon Services', 'url' => '')),
 			),
 			'/fujitsu-aircon-servicing/' => array(
 				'seo_title' => 'Fujitsu Aircon Servicing Singapore | W COOL AIRCON',
@@ -398,6 +466,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'fujitsu aircon servicing',
 				'pg_class' => 'pg pg--brand',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Fujitsu Aircon Servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Fujitsu Aircon Servicing', 'url' => '')),
 			),
 			'/hdb-aircon-servicing/' => array(
 				'seo_title' => 'HDB Aircon Servicing & Installation Singapore | W COOL AIRCON',
@@ -408,6 +478,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'hdb aircon servicing',
 				'pg_class' => 'pg pg--solutions',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'HDB Aircon Services',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Residential', 'url' => ''), array('label' => 'HDB Aircon Services', 'url' => '')),
 			),
 			'/landed-property-aircon-servicing/' => array(
 				'seo_title' => 'Landed Property Aircon Servicing Singapore | W COOL AIRCON',
@@ -418,6 +490,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'landed property aircon servicing',
 				'pg_class' => 'pg pg--solutions',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Landed Property Aircon Services',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Residential', 'url' => ''), array('label' => 'Landed Property Aircon Services', 'url' => '')),
 			),
 			'/midea-aircon-servicing/' => array(
 				'seo_title' => 'Midea Aircon Servicing Singapore | W COOL AIRCON',
@@ -428,6 +502,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'midea aircon servicing',
 				'pg_class' => 'pg pg--brand',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Midea Aircon Servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Midea Aircon Servicing', 'url' => '')),
 			),
 			'/mitsubishi-electric-aircon-servicing/' => array(
 				'seo_title' => 'Mitsubishi Electric Aircon Servicing Singapore | W COOL AIRCON',
@@ -438,6 +514,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'mitsubishi aircon servicing',
 				'pg_class' => 'pg pg--brand',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Mitsubishi Electric Aircon Servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Mitsubishi Electric Aircon Servicing', 'url' => '')),
 			),
 			'/mitsubishi-heavy-industries-aircon-servicing/' => array(
 				'seo_title' => 'Mitsubishi Heavy Industries Aircon Servicing Singapore | W COOL AIRCON',
@@ -448,6 +526,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'mitsubishi heavy industries aircon servicing',
 				'pg_class' => 'pg pg--brand',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Mitsubishi Heavy Industries Aircon Servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Mitsubishi Heavy Industries Aircon Servicing', 'url' => '')),
 			),
 			'/office-aircon-servicing/' => array(
 				'seo_title' => 'Office Aircon Servicing Singapore | After-Hours Available | W COOL',
@@ -458,6 +538,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'office aircon servicing',
 				'pg_class' => 'pg pg--solutions',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Office Aircon Servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Commercial', 'url' => ''), array('label' => 'Office Aircon Servicing', 'url' => '')),
 			),
 			'/our-work/' => array(
 				'seo_title' => 'Our Aircon Service Work in Singapore | Before & After | W COOL AIRCON',
@@ -468,6 +550,7 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing project gallery singapore',
 				'pg_class' => 'pg pg--info pg--work',
 				'og_image' => '/assets/images/hero.jpg',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Our Work / Projects', 'url' => '')),
 			),
 			'/panasonic-aircon-servicing/' => array(
 				'seo_title' => 'Panasonic Aircon Servicing Singapore | W COOL AIRCON',
@@ -478,6 +561,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'panasonic aircon servicing',
 				'pg_class' => 'pg pg--brand',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Panasonic Aircon Servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Panasonic Aircon Servicing', 'url' => '')),
 			),
 			'/privacy-policy/' => array(
 				'seo_title' => 'Privacy Policy',
@@ -488,6 +573,7 @@ function wcool_page_data() {
 				'primary_keyword' => 'N/A – Utility Page',
 				'pg_class' => 'pg pg--info',
 				'og_image' => '/assets/images/hero.jpg',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Privacy Policy', 'url' => '')),
 			),
 			'/promotions/' => array(
 				'seo_title' => 'Aircon Service Promotions & Offers | W COOL AIRCON Singapore',
@@ -498,6 +584,7 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing promotion singapore',
 				'pg_class' => 'pg pg--info pg--promotions',
 				'og_image' => '/assets/images/hero.jpg',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Promotions', 'url' => '')),
 			),
 			'/reviews/' => array(
 				'seo_title' => 'Customer Reviews & Testimonials | W COOL AIRCON Singapore',
@@ -508,6 +595,7 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon servicing reviews singapore',
 				'pg_class' => 'pg pg--info pg--reviews',
 				'og_image' => '/assets/images/hero.jpg',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Customer Reviews', 'url' => '')),
 			),
 			'/services/' => array(
 				'seo_title' => 'Aircon Services Singapore | Servicing, Repair, Installation | W COOL AIRCON',
@@ -518,6 +606,7 @@ function wcool_page_data() {
 				'primary_keyword' => 'aircon services singapore',
 				'pg_class' => 'pg pg--hub',
 				'og_image' => '/assets/images/hero.jpg',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'All Services Hub', 'url' => '')),
 			),
 			'/terms-of-service/' => array(
 				'seo_title' => 'Terms of Service',
@@ -528,6 +617,7 @@ function wcool_page_data() {
 				'primary_keyword' => '',
 				'pg_class' => 'pg pg--info',
 				'og_image' => '/assets/images/hero.jpg',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Terms of Service', 'url' => '')),
 			),
 			'/toshiba-aircon-servicing/' => array(
 				'seo_title' => 'Toshiba Aircon Servicing Singapore | W COOL AIRCON',
@@ -538,6 +628,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'toshiba aircon servicing',
 				'pg_class' => 'pg pg--brand',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'Toshiba Aircon Servicing',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Services', 'url' => 'https://wcoolaircon.com/services/'), array('label' => 'Toshiba Aircon Servicing', 'url' => '')),
 			),
 			'/vrv-vrf-aircon-services-singapore/' => array(
 				'seo_title' => 'VRV / VRF Aircon Servicing Singapore | Multi-Zone Systems | W COOL',
@@ -548,6 +640,8 @@ function wcool_page_data() {
 				'primary_keyword' => 'vrv aircon servicing singapore',
 				'pg_class' => 'pg pg--solutions',
 				'og_image' => '/assets/images/hero.jpg',
+				'service_type' => 'VRV / VRF Aircon Services',
+				'crumbs' => array(array('label' => 'Home', 'url' => 'https://wcoolaircon.com/'), array('label' => 'Commercial', 'url' => ''), array('label' => 'VRV / VRF Aircon Services', 'url' => '')),
 			),
 		);
 		$data = apply_filters( 'wcool_page_data', $data );

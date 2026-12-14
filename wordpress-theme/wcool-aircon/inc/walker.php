@@ -111,7 +111,8 @@ class WCOOL_Walker extends Walker_Nav_Menu {
 	 */
 	public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
 		if ( 0 === $depth ) {
-			$this->current_slug = $item->post_name;
+			// Mega slug from the title's first word: "Areas we serve" → areas.
+			$this->current_slug = sanitize_title( (string) strtok( $item->title, ' ' ) );
 			$has_kids          = isset( $this->has_children[ (int) $item->ID ] );
 			if ( $has_kids ) {
 				$output .= '<li class="nav__item has-mega" data-mega>';

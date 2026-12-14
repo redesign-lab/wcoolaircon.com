@@ -496,6 +496,9 @@ def convert_chip_wall(el, page_path, path, attrs):
 # page-hero / layout / related / brandband
 # --------------------------------------------------------------------------
 
+PAGE_CRUMBS = {}
+
+
 def convert_page_hero(hero, page_path, path):
     cls = ' '.join(hero.get('class', []))
     variant = 'service'
@@ -515,6 +518,7 @@ def convert_page_hero(hero, page_path, path):
             })
     if crumbs:
         attrs['crumbs'] = crumbs
+        PAGE_CRUMBS[path] = crumbs
 
     eyebrow = hero.find(class_='pg-hero__eyebrow')
     if eyebrow:
@@ -559,6 +563,7 @@ def convert_split_hero(sec, page_path, path):
                            'url': abs_url(a.get('href', ''), page_path) if a else ''})
     if crumbs:
         attrs['crumbs'] = crumbs
+        PAGE_CRUMBS[path] = crumbs
     k = scope.find('p', class_='kicker')
     if k:
         attrs['eyebrow'] = k.get_text(' ', strip=True)
@@ -1099,6 +1104,13 @@ def write_page_data(manifest):
         lines.append(f"\t\t\t\t'pg_class' => {php_str(d['pg_class'])},")
         og = d['og_image'].replace(DOMAIN, '') if d['og_image'] else ''
         lines.append(f"\t\t\t\t'og_image' => {php_str(og)},")
+        if d.get('service_type'):
+            lines.append(f"\t\t\t\t'service_type' => {php_str(d['service_type'])},")
+        if d.get('crumbs'):
+            inner = ', '.join(
+                "array('label' => " + php_str(c['label']) + ", 'url' => " + php_str(c['url']) + ")"
+                for c in d['crumbs'])
+            lines.append(f"\t\t\t\t'crumbs' => array({inner}),")
         lines.append('\t\t\t),')
     lines += [
         '\t\t);',
@@ -1150,6 +1162,17 @@ def write_page_data(manifest):
     out = '\n'.join(lines)
     (THEME / 'inc' / 'page-data.php').write_text(out, encoding='utf-8')
     print(f"WROTE inc/page-data.php ({len(manifest)} paths)")
+
+
+def find_service_type(soup):
+    for s in soup.find_all('script', type='application/ld+json'):
+        try:
+            d = json.loads(s.string or '{}')
+        except Exception:
+            continue
+        if isinstance(d, dict) and d.get('@type') == 'Service':
+            return d.get('serviceType', '')
+    return ''
 
 
 def main():
@@ -1213,6 +1236,9 @@ def main():
             blocks = convert_homepage(soup, path)
         else:
             blocks = convert_interior(soup, path)
+
+        manifest[path]['crumbs'] = PAGE_CRUMBS.get(path, [])
+        manifest[path]['service_type'] = find_service_type(soup)
 
         out = '\n\n'.join(blocks) + '\n'
         (CONTENT / f'{slug}.html').write_text(out, encoding='utf-8')

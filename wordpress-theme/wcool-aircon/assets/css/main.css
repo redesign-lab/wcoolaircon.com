@@ -1704,3 +1704,43 @@ button{font:inherit}
   .nav__cta .btn--wa-icon:hover{background:rgba(255,255,255,.14);color:#fff}
   .nav__cta .btn--teal{flex:1;min-height:50px;font-size:1rem}
 }
+
+/* ===== Fluent Forms inside the talk slot (WP-only, .field parity) ===== */
+.form-card{display:grid}
+.form-card .ff-el-group{margin-bottom:14px}
+.form-card .ff-el-form-label,
+.form-card label.ff-el-form-label{
+  display:block;margin-bottom:6px;
+  font-family:var(--font-display);font-weight:700;font-size:.74rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+}
+.form-card .ff-el-form-control{
+  font:inherit;font-size:.95rem;color:var(--ink);
+  background:var(--ice-50);border:1.5px solid var(--line);
+  border-radius:9px;padding:10.5px 13px;width:100%;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+  appearance:none;
+}
+.form-card select.ff-el-form-control{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23007a92' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 15px center;padding-right:42px;
+}
+.form-card textarea.ff-el-form-control{resize:vertical;min-height:76px}
+.form-card .ff-el-form-control::placeholder{color:#8ba3b8}
+.form-card .ff-el-form-control:focus{
+  outline:none;border-color:var(--teal-500);background:#fff;
+  box-shadow:0 0 0 4px rgba(0,166,194,.16);
+}
+.form-card .ff-el-form-error,
+.form-card .ff-input-error{color:#d4483d;font-size:.78rem;margin-top:4px;display:block}
+.form-card .ff-btn-submit{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:800;font-size:.95rem;letter-spacing:.01em;
+  background:var(--teal-500);color:#fff;border:0;border-radius:10px;
+  padding:13px 22px;cursor:pointer;width:100%;min-height:47px;
+  transition:background .18s,transform .18s;
+}
+.form-card .ff-btn-submit:hover{background:var(--teal-600)}
+.form-card .ff-btn-submit:active{transform:translateY(1px)}
+.form-card .ff-el-field-container{position:relative}
+.form-card .ff-message-success{color:var(--teal-700,#0b7c66);font-weight:600}
