@@ -1,0 +1,221 @@
+[
+ {
+  "id": "",
+  "title": "W COOL AIRCON — Enquiry",
+  "status": "published",
+  "appearance_settings": null,
+  "form": {
+   "fields": [
+    {
+     "index": 0,
+     "element": "input_text",
+     "attributes": {
+      "type": "text",
+      "name": "name",
+      "value": "",
+      "class": "",
+      "placeholder": "Your name"
+     },
+     "settings": {
+      "container_class": "",
+      "label": "Name",
+      "label_placement": "top",
+      "admin_field_label": "",
+      "help_message": "",
+      "validation_rules": {
+       "required": {
+        "value": true,
+        "message": "This field is required",
+        "global": true
+       }
+      },
+      "conditional_logics": []
+     },
+     "editor_options": {
+      "title": "Text Input",
+      "icon_class": "icon-text-width",
+      "template": "inputText"
+     },
+     "uniqElKey": "el_wcool_name"
+    },
+    {
+     "index": 1,
+     "element": "input_text",
+     "attributes": {
+      "type": "text",
+      "name": "phone",
+      "value": "",
+      "class": "",
+      "placeholder": "+65 8xxx xxxx"
+     },
+     "settings": {
+      "container_class": "",
+      "label": "Phone number",
+      "label_placement": "top",
+      "admin_field_label": "",
+      "help_message": "",
+      "validation_rules": {
+       "required": {
+        "value": true,
+        "message": "This field is required",
+        "global": true
+       }
+      },
+      "conditional_logics": []
+     },
+     "editor_options": {
+      "title": "Text Input",
+      "icon_class": "icon-text-width",
+      "template": "inputText"
+     },
+     "uniqElKey": "el_wcool_phone"
+    },
+    {
+     "index": 2,
+     "element": "select",
+     "attributes": {
+      "name": "service",
+      "value": "",
+      "id": "",
+      "class": ""
+     },
+     "settings": {
+      "label": "Service",
+      "help_message": "",
+      "container_class": "",
+      "label_placement": "top",
+      "placeholder": "- Select -",
+      "validation_rules": {
+       "required": {
+        "value": false,
+        "message": "This field is required",
+        "global": true
+       }
+      },
+      "conditional_logics": []
+     },
+     "options": {
+      "Aircon Servicing": "Aircon Servicing",
+      "Chemical Wash": "Chemical Wash",
+      "Chemical Overhaul": "Chemical Overhaul",
+      "Gas Top-Up": "Gas Top-Up",
+      "Gas Leak Repair": "Gas Leak Repair",
+      "Aircon Repair": "Aircon Repair",
+      "Water Leakage Repair": "Water Leakage Repair",
+      "Aircon Installation": "Aircon Installation",
+      "Aircon Piping Installation": "Aircon Piping Installation",
+      "Aircon Replacement": "Aircon Replacement",
+      "Aircon Parts Replacement": "Aircon Parts Replacement",
+      "Aircon Troubleshooting": "Aircon Troubleshooting",
+      "Ducted Aircon Services": "Ducted Aircon Services",
+      "Cassette Aircon Servicing": "Cassette Aircon Servicing",
+      "Aircon Condenser Cleaning": "Aircon Condenser Cleaning",
+      "Aircon Maintenance": "Aircon Maintenance",
+      "Commercial Aircon Maintenance": "Commercial Aircon Maintenance",
+      "Installation Cost Check": "Installation Cost Check",
+      "Servicing Price Quote": "Servicing Price Quote",
+      "Other": "Other"
+     },
+     "editor_options": {
+      "title": "Dropdown",
+      "icon_class": "icon-caret-square-o-down",
+      "element": "select",
+      "template": "select"
+     },
+     "uniqElKey": "el_wcool_service"
+    },
+    {
+     "index": 3,
+     "element": "textarea",
+     "attributes": {
+      "name": "desc",
+      "value": "",
+      "id": "",
+      "class": "",
+      "placeholder": "Unit type, the problem, your address, preferred timing…",
+      "rows": 4,
+      "cols": 2
+     },
+     "settings": {
+      "container_class": "",
+      "label": "Description",
+      "label_placement": "top",
+      "admin_field_label": "",
+      "help_message": "",
+      "validation_rules": {
+       "required": {
+        "value": false,
+        "message": "This field is required",
+        "global": true
+       }
+      },
+      "conditional_logics": []
+     },
+     "editor_options": {
+      "title": "Textarea",
+      "icon_class": "icon-clipboard",
+      "template": "textarea"
+     },
+     "uniqElKey": "el_wcool_desc"
+    }
+   ],
+   "submitButton": {
+    "uniqElKey": "el_wcool_submit",
+    "element": "button",
+    "attributes": {
+     "type": "submit",
+     "class": ""
+    },
+    "settings": {
+     "align": "left",
+     "button_style": "default",
+     "container_class": "",
+     "help_message": "",
+     "background_color": "#17b8d4",
+     "button_size": "md",
+     "color": "#ffffff",
+     "button_ui": {
+      "type": "default",
+      "text": "Send",
+      "img_url": ""
+     },
+     "normal_styles": {
+      "backgroundColor": "#17b8d4",
+      "borderColor": "#17b8d4",
+      "color": "#ffffff",
+      "borderRadius": "10px",
+      "minWidth": ""
+     },
+     "hover_styles": {
+      "backgroundColor": "#123048",
+      "borderColor": "#123048",
+      "color": "#ffffff",
+      "borderRadius": "10px",
+      "minWidth": ""
+     },
+     "current_state": "normal_styles"
+    },
+    "editor_options": {
+     "title": "Submit Button"
+    }
+   }
+  },
+  "has_payment": "0",
+  "type": "form",
+  "conditions": null,
+  "metas": [
+   {
+    "meta_key": "formSettings",
+    "value": "{\"confirmation\": {\"redirectTo\": \"customPage\", \"messageToShow\": \"Thank you. We will get in touch with you shortly.\", \"customPage\": \"%%THANKYOU_ID%%\", \"samePageFormBehavior\": \"hide_form\", \"customUrl\": null}, \"restrictions\": {\"limitNumberOfEntries\": {\"enabled\": false, \"numberOfEntries\": null, \"period\": \"total\", \"limitReachedMsg\": \"Maximum number of entries exceeded.\"}, \"scheduleForm\": {\"enabled\": false, \"start\": null, \"end\": null, \"pendingMsg\": \"Form submission is not started yet.\", \"expiredMsg\": \"Form submission is now closed.\", \"selectedDays\": [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"]}, \"requireLogin\": {\"enabled\": false, \"requireLoginMsg\": \"You must be logged in to submit the form.\"}, \"denyEmptySubmission\": {\"enabled\": false, \"message\": \"Sorry, you cannot submit an empty form. Let's hear what you wanna say.\"}}, \"layout\": {\"labelPlacement\": \"top\", \"helpMessagePlacement\": \"with_label\", \"errorMessagePlacement\": \"inline\", \"asteriskPlacement\": \"asterisk-right\"}, \"delete_entry_on_submission\": \"no\", \"appendSurveyResult\": {\"enabled\": false, \"showLabel\": false, \"showCount\": false}}"
+   },
+   {
+    "meta_key": "notifications",
+    "value": "{\"name\": \"Enquiry notification\", \"sendTo\": {\"type\": \"email\", \"email\": \"sales@wcoolaircon.com\", \"field\": \"\", \"routing\": [{\"email\": null, \"field\": null, \"operator\": \"=\", \"value\": null}]}, \"fromName\": \"W COOL AIRCON\", \"fromEmail\": \"\", \"replyTo\": \"\", \"bcc\": \"\", \"subject\": \"New website enquiry — {inputs.service}\", \"message\": \"<p>A new enquiry was submitted on the website.</p>{all_data}\", \"conditionals\": {\"status\": false, \"type\": \"all\", \"conditions\": [{\"field\": null, \"operator\": \"=\", \"value\": null}]}, \"enabled\": true, \"email_template\": \"\", \"attachments\": [], \"pdf_attachments\": []}"
+   },
+   {
+    "meta_key": "_primary_email_field",
+    "value": ""
+   }
+  ]
+ }
+]

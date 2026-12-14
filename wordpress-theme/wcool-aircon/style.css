@@ -1,0 +1,17 @@
+/*
+Theme Name: W COOL AIRCON
+Theme URI: https://wcoolaircon.com/
+Author: W Cool Aircon Engineering Pte. Ltd.
+Author URI: https://wcoolaircon.com/
+Description: Classic WordPress theme for W COOL AIRCON (aircon servicing, repair & installation, Singapore). Converted from the static site — same design, all content editable in the block editor. No page builder, no build step, no external requests.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: wcool-aircon
+Tags: custom-logo, custom-menu, featured-images, translation-ready, block-styles, wide-blocks
+*/
+
+/* All styles live in assets/css/main.css (concatenated from the static site's css/style.css + css/pages.css). This file is only the theme header. */

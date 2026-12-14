@@ -1,0 +1,1476 @@
+{
+ "/about-us/": {
+  "seo_title": "About W COOL AIRCON | Aircon Specialists in Singapore",
+  "meta": "Meet W COOL AIRCON — a Singapore aircon service team built on honest scope, transparent pricing and proper workmanship. See how we work.",
+  "h1": "About W COOL AIRCON Engineering Pte. Ltd.",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "AboutPage",
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "primary_keyword": "aircon company singapore",
+  "pg_class": "pg pg--info pg--about",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "About Us",
+    "url": ""
+   }
+  ],
+  "service_type": ""
+ },
+ "/aircon-chemical-overhaul-singapore/": {
+  "seo_title": "Aircon Chemical Overhaul Singapore | Full Dismantle Clean | W COOL",
+  "meta": "Aircon chemical overhaul in Singapore: full dismantle-and-strip deep clean for neglected units. Scope, downtime, pricing factors & when it's worth it.",
+  "h1": "Aircon Chemical Overhaul Singapore — When Only a Full Strip-Down Will Do",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon chemical overhaul singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Chemical Overhaul",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Chemical Overhaul"
+ },
+ "/aircon-chemical-wash-singapore/": {
+  "seo_title": "Aircon Chemical Wash Singapore | S$88/Unit, When You Need It | W COOL",
+  "meta": "Aircon chemical wash in Singapore: what it fixes, honest triggers (weak airflow, smell, leaks), per-unit pricing incl. GST. Only when your unit needs it.",
+  "h1": "Aircon Chemical Wash Singapore — The Deep Clean, Explained Honestly",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon chemical wash singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Chemical Wash",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Chemical Wash"
+ },
+ "/aircon-condenser-cleaning-singapore/": {
+  "seo_title": "Aircon Condenser Cleaning Singapore | Outdoor Unit Care | W COOL",
+  "meta": "Aircon condenser cleaning in Singapore: outdoor unit coil cleaning that protects your compressor and cuts power use. Scope, frequency & pricing factors.",
+  "h1": "Aircon Condenser Cleaning — Protect the Heart of Your System",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon condenser cleaning singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Condenser Cleaning",
+    "url": ""
+   }
+  ],
+  "service_type": "Condenser Cleaning"
+ },
+ "/aircon-gas-leak-repair-singapore/": {
+  "seo_title": "Aircon Gas Leak Repair Singapore | Find & Fix the Leak | W COOL",
+  "meta": "Aircon gas leak repair in Singapore: electronic leak detection, pipe & joint repairs, pressure testing — fix the leak instead of paying for endless top-ups.",
+  "h1": "Aircon Gas Leak Repair Singapore — Fix the Leak, Not Just the Symptom",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon gas leak repair",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Refrigerant Leak Diagnosis",
+    "url": ""
+   }
+  ],
+  "service_type": "Refrigerant Leak Diagnosis"
+ },
+ "/aircon-gas-top-up-singapore/": {
+  "seo_title": "Aircon Gas Top-Up Singapore | Leak Check First | R32, R410A, R22",
+  "meta": "Aircon gas top-up in Singapore done right: leak check before recharge, R32/R410A/R22 pricing factors, pressure testing. Stop paying for repeat top-ups.",
+  "h1": "Aircon Gas Top-Up Singapore — Diagnosis First, So You Pay Once",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon gas top up singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Gas Top-Up",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Gas Top-Up"
+ },
+ "/aircon-installation-cost-singapore/": {
+  "seo_title": "Aircon Installation Cost Singapore 2026 | HDB & Condo Guide",
+  "meta": "What aircon installation really costs in Singapore: System 1–5 ranges, HDB vs condo drivers, piping & extras, and what's included in a proper quote.",
+  "h1": "Aircon Installation Cost in Singapore — What to Budget, Honestly",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon installation cost singapore",
+  "pg_class": "pg pg--pricing",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Pricing",
+    "url": ""
+   },
+   {
+    "label": "Aircon Installation Cost Guide",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon pricing"
+ },
+ "/aircon-installation-singapore/": {
+  "seo_title": "Aircon Installation Singapore | HDB, Condo & Landed | W COOL",
+  "meta": "Aircon installation in Singapore: brand-neutral advice, System 1–5 sizing, HDB & MCST compliance handled, proper materials spec. Free site survey (verify).",
+  "h1": "Aircon Installation Singapore — Brand-Neutral, Built to Spec",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon installation singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Installation",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Installation"
+ },
+ "/aircon-maintenance-singapore/": {
+  "seo_title": "Aircon Maintenance Singapore | Preventive Plans | W COOL AIRCON",
+  "meta": "Preventive aircon maintenance in Singapore for homes & businesses: scheduled checks, performance reports, honest plan sizing. Avoid costly breakdowns.",
+  "h1": "Aircon Maintenance Singapore — Prevention That Actually Pays Off",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon maintenance singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Maintenance",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Maintenance"
+ },
+ "/aircon-parts-replacement-singapore/": {
+  "seo_title": "Aircon Parts Replacement Singapore | PCB, Fan Motor & More | W COOL",
+  "meta": "Aircon parts replacement in Singapore: PCB boards, fan motors, capacitors, thermistors & remotes. Genuine vs compatible options explained. Quotes before work.",
+  "h1": "Aircon Parts Replacement — Right Part, Honest Options",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon parts replacement singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Parts Replacement",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Parts Replacement"
+ },
+ "/aircon-piping-installation-singapore/": {
+  "seo_title": "Aircon Piping Installation Singapore | Copper Piping & Trunking | W COOL",
+  "meta": "Aircon piping installation in Singapore: new & replacement copper piping, trunking runs, insulation spec. For new installs, renovations & re-piping jobs.",
+  "h1": "Aircon Piping Installation & Replacement",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon piping installation singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Piping Installation",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Piping Installation"
+ },
+ "/aircon-repair-singapore/": {
+  "seo_title": "Aircon Repair Singapore | Diagnosis-First Repairs | W COOL AIRCON",
+  "meta": "Aircon repair in Singapore: diagnosis-first fault finding, clear quotes before work, common faults fixed (PCB, fan motor, sensors, drains). Book a visit.",
+  "h1": "Aircon Repair Singapore — We Diagnose First, Then Quote",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon repair singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Repair",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Repair"
+ },
+ "/aircon-replacement-singapore/": {
+  "seo_title": "Aircon Replacement Singapore | When Replacement Beats Repair | W COOL",
+  "meta": "Aircon replacement in Singapore: when to replace instead of repair, straight-swap vs re-piping, old-unit disposal & energy-label upgrades. Honest advice.",
+  "h1": "Aircon Replacement Singapore — The Honest Repair-vs-Replace Call",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon replacement singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Replacement",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Replacement"
+ },
+ "/aircon-servicing-ang-mo-kio/": {
+  "seo_title": "Aircon Servicing Ang Mo Kio | W COOL AIRCON Singapore",
+  "meta": "Professional aircon servicing in Ang Mo Kio: maintenance, chemical wash, repair and installation for HDB, condo and commercial units. Transparent GST-inclusive pricing. WhatsApp +65 8627 8810.",
+  "h1": "Aircon Servicing in Ang Mo Kio",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing ang mo kio",
+  "pg_class": "pg pg--location",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Areas we serve",
+    "url": ""
+   },
+   {
+    "label": "Aircon Servicing Ang Mo Kio",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon servicing"
+ },
+ "/aircon-servicing-bedok/": {
+  "seo_title": "Aircon Servicing Bedok | W COOL AIRCON Singapore",
+  "meta": "Professional aircon servicing in Bedok: maintenance, chemical wash, repair and installation for HDB, condo and commercial units. Transparent GST-inclusive pricing. WhatsApp +65 8627 8810.",
+  "h1": "Aircon Servicing in Bedok",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing bedok",
+  "pg_class": "pg pg--location",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Areas we serve",
+    "url": ""
+   },
+   {
+    "label": "Aircon Servicing Bedok",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon servicing"
+ },
+ "/aircon-servicing-clementi/": {
+  "seo_title": "Aircon Servicing Clementi | W COOL AIRCON Singapore",
+  "meta": "Professional aircon servicing in Clementi: maintenance, chemical wash, repair and installation for HDB, condo and commercial units. Transparent GST-inclusive pricing. WhatsApp +65 8627 8810.",
+  "h1": "Aircon Servicing in Clementi",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing clementi",
+  "pg_class": "pg pg--location",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Areas we serve",
+    "url": ""
+   },
+   {
+    "label": "Aircon Servicing Clementi",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon servicing"
+ },
+ "/aircon-servicing-hougang/": {
+  "seo_title": "Aircon Servicing Hougang | W COOL AIRCON Singapore",
+  "meta": "Professional aircon servicing in Hougang: maintenance, chemical wash, repair and installation for HDB, condo and commercial units. Transparent GST-inclusive pricing. WhatsApp +65 8627 8810.",
+  "h1": "Aircon Servicing in Hougang",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing hougang",
+  "pg_class": "pg pg--location",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Areas we serve",
+    "url": ""
+   },
+   {
+    "label": "Aircon Servicing Hougang",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon servicing"
+ },
+ "/aircon-servicing-jurong/": {
+  "seo_title": "Aircon Servicing Jurong | W COOL AIRCON Singapore",
+  "meta": "Professional aircon servicing in Jurong: maintenance, chemical wash, repair and installation for HDB, condo and commercial units. Transparent GST-inclusive pricing. WhatsApp +65 8627 8810.",
+  "h1": "Aircon Servicing in Jurong (West & East)",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing jurong",
+  "pg_class": "pg pg--location",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Areas we serve",
+    "url": ""
+   },
+   {
+    "label": "Aircon Servicing Jurong",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon servicing"
+ },
+ "/aircon-servicing-price/": {
+  "seo_title": "Aircon Servicing Price Singapore | Full Rate Card | W COOL",
+  "meta": "W COOL AIRCON rate card: per-unit aircon servicing, chemical wash, overhaul & gas prices (GST status clear), packages, surcharges & what's included.",
+  "h1": "Aircon Servicing Price & Packages — The Full, Honest Rate Card",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing price singapore",
+  "pg_class": "pg pg--pricing",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Pricing",
+    "url": ""
+   },
+   {
+    "label": "Aircon Servicing Price & Packages",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon pricing"
+ },
+ "/aircon-servicing-sengkang-punggol/": {
+  "seo_title": "Aircon Servicing Sengkang & Punggol | W COOL AIRCON Singapore",
+  "meta": "Professional aircon servicing in Sengkang & Punggol: maintenance, chemical wash, repair and installation for HDB, condo and commercial units. Transparent GST-inclusive pricing. WhatsApp +65 8627 8810.",
+  "h1": "Aircon Servicing in Sengkang & Punggol",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing sengkang",
+  "pg_class": "pg pg--location",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Areas we serve",
+    "url": ""
+   },
+   {
+    "label": "Aircon Servicing Sengkang & Punggol",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon servicing"
+ },
+ "/aircon-servicing-singapore/": {
+  "seo_title": "Aircon Servicing Singapore | From S$42/Unit Incl. GST | W COOL AIRCON",
+  "meta": "Professional aircon servicing in Singapore: 10-step service per unit, transparent per-unit pricing (GST clear), 3–4 month schedules. Book via WhatsApp.",
+  "h1": "Aircon Servicing Singapore — What a Proper Service Actually Includes",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Servicing",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Servicing"
+ },
+ "/aircon-servicing-tampines/": {
+  "seo_title": "Aircon Servicing Tampines | W COOL AIRCON Singapore",
+  "meta": "Professional aircon servicing in Tampines: maintenance, chemical wash, repair and installation for HDB, condo and commercial units. Transparent GST-inclusive pricing. WhatsApp +65 8627 8810.",
+  "h1": "Aircon Servicing in Tampines",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing tampines",
+  "pg_class": "pg pg--location",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Areas we serve",
+    "url": ""
+   },
+   {
+    "label": "Aircon Servicing Tampines",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon servicing"
+ },
+ "/aircon-servicing-toa-payoh-novena/": {
+  "seo_title": "Aircon Servicing Toa Payoh & Novena | W COOL AIRCON Singapore",
+  "meta": "Professional aircon servicing in Toa Payoh & Novena: maintenance, chemical wash, repair and installation for HDB, condo and commercial units. Transparent GST-inclusive pricing. WhatsApp +65 8627 8810.",
+  "h1": "Aircon Servicing in Toa Payoh & Novena",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing toa payoh",
+  "pg_class": "pg pg--location",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Areas we serve",
+    "url": ""
+   },
+   {
+    "label": "Aircon Servicing Toa Payoh & Novena",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon servicing"
+ },
+ "/aircon-servicing-woodlands/": {
+  "seo_title": "Aircon Servicing Woodlands | W COOL AIRCON Singapore",
+  "meta": "Professional aircon servicing in Woodlands: maintenance, chemical wash, repair and installation for HDB, condo and commercial units. Transparent GST-inclusive pricing. WhatsApp +65 8627 8810.",
+  "h1": "Aircon Servicing in Woodlands",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing woodlands",
+  "pg_class": "pg pg--location",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Areas we serve",
+    "url": ""
+   },
+   {
+    "label": "Aircon Servicing Woodlands",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon servicing"
+ },
+ "/aircon-servicing-yishun/": {
+  "seo_title": "Aircon Servicing Yishun | W COOL AIRCON Singapore",
+  "meta": "Professional aircon servicing in Yishun: maintenance, chemical wash, repair and installation for HDB, condo and commercial units. Transparent GST-inclusive pricing. WhatsApp +65 8627 8810.",
+  "h1": "Aircon Servicing in Yishun",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon servicing yishun",
+  "pg_class": "pg pg--location",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Areas we serve",
+    "url": ""
+   },
+   {
+    "label": "Aircon Servicing Yishun",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon servicing"
+ },
+ "/aircon-troubleshooting-singapore/": {
+  "seo_title": "Aircon Troubleshooting Singapore | Professional Fault-Finding | W COOL",
+  "meta": "Aircon troubleshooting in Singapore: DIY-safe first checks, red-flag symptoms, and professional fault-finding when you need a technician.",
+  "h1": "Aircon Troubleshooting — Know When to DIY, When to Call",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon troubleshooting singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Troubleshooting",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Troubleshooting"
+ },
+ "/aircon-water-leakage-repair-singapore/": {
+  "seo_title": "Aircon Water Leakage Repair Singapore | Root-Cause Fixes | W COOL",
+  "meta": "Aircon leaking water? Root-cause repair in Singapore: choked drains, misaligned trays, frozen coils. Fast response (verified), no band-aid fixes.",
+  "h1": "Aircon Water Leakage Repair Singapore — We Fix the Cause",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon leaking water repair singapore",
+  "pg_class": "pg pg--service",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Aircon Water Leakage Repair",
+    "url": ""
+   }
+  ],
+  "service_type": "Aircon Water Leakage Repair"
+ },
+ "/blog/": {
+  "seo_title": "Aircon Guides & Tips Singapore | W COOL AIRCON Blog",
+  "meta": "Practical aircon guides for Singapore homes: troubleshooting, maintenance, pricing explainers and buying advice from working technicians.",
+  "h1": "Aircon Guides — Written by Working Technicians",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "Blog",
+   "BreadcrumbList"
+  ],
+  "primary_keyword": "aircon tips singapore",
+  "pg_class": "pg pg--blog",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Blog & Resource Hub",
+    "url": ""
+   }
+  ],
+  "service_type": ""
+ },
+ "/booking/": {
+  "seo_title": "Book Aircon Service or Request a Quote | W COOL AIRCON",
+  "meta": "Book aircon servicing, repair or installation in Singapore. Choose your service, unit count & preferred timing — or WhatsApp for an instant response.",
+  "h1": "Book Your Aircon Service or Request a Quote",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "primary_keyword": "book aircon servicing singapore",
+  "pg_class": "pg pg--info pg--booking",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Booking / Request a Quote",
+    "url": ""
+   }
+  ],
+  "service_type": ""
+ },
+ "/cassette-aircon-servicing-singapore/": {
+  "seo_title": "Cassette Aircon Servicing Singapore | Ceiling Cassette Specialists",
+  "meta": "Cassette aircon servicing in Singapore: ceiling cassette cleaning, chemical wash & overhaul, condensate pump care. Why cassettes cost more — explained honestly.",
+  "h1": "Cassette Aircon Services — Ceiling Units, Properly Serviced",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "cassette aircon servicing singapore",
+  "pg_class": "pg pg--solutions",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Commercial",
+    "url": ""
+   },
+   {
+    "label": "Cassette Aircon Services",
+    "url": ""
+   }
+  ],
+  "service_type": "Cassette Aircon Services"
+ },
+ "/commercial-aircon-maintenance-contract/": {
+  "seo_title": "Aircon Maintenance Contract Singapore | Residential & Commercial | W COOL",
+  "meta": "Aircon maintenance contracts in Singapore: annual & quarterly plans, scope per unit type, response SLAs, written records. Residential packages & commercial contracts.",
+  "h1": "Aircon Maintenance Contracts — Clear Scope, Written Commitments",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "aircon maintenance contract singapore",
+  "pg_class": "pg pg--solutions",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Commercial",
+    "url": ""
+   },
+   {
+    "label": "Commercial Maintenance Contracts",
+    "url": ""
+   }
+  ],
+  "service_type": "Commercial Maintenance Contracts"
+ },
+ "/commercial-aircon-servicing-singapore/": {
+  "seo_title": "Commercial Aircon Servicing Singapore | Offices, F&B & Retail | W COOL",
+  "meta": "Commercial aircon servicing in Singapore: unit registers, written service reports, scheduled visits around your hours, response commitments in writing.",
+  "h1": "Commercial Aircon Servicing — Process-Driven, Documented, Reliable",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "commercial aircon servicing singapore",
+  "pg_class": "pg pg--solutions",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Commercial",
+    "url": ""
+   },
+   {
+    "label": "Commercial Aircon Services",
+    "url": ""
+   }
+  ],
+  "service_type": "Commercial Aircon Services"
+ },
+ "/condo-aircon-servicing/": {
+  "seo_title": "Condo Aircon Servicing & Installation Singapore | W COOL AIRCON",
+  "meta": "Condo aircon servicing & installation in Singapore: MCST approval handled, service-yard & ledge rules, tenant-friendly scheduling & service records.",
+  "h1": "Condo Aircon Services — MCST-Fluent, Tenant-Friendly",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "condo aircon servicing",
+  "pg_class": "pg pg--solutions",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Residential",
+    "url": ""
+   },
+   {
+    "label": "Condo Aircon Services",
+    "url": ""
+   }
+  ],
+  "service_type": "Condo Aircon Services"
+ },
+ "/contact-us/": {
+  "seo_title": "Contact W COOL AIRCON | Call or WhatsApp for Aircon Service",
+  "meta": "Contact W COOL AIRCON for aircon servicing, repair & installation in Singapore. Call, WhatsApp or send an enquiry — we reply fast (verified hours only).",
+  "h1": "Contact Us — Get Your Aircon Sorted",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "ContactPage",
+   "FAQPage"
+  ],
+  "primary_keyword": "aircon servicing contact singapore",
+  "pg_class": "pg pg--info pg--contact",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Contact Us",
+    "url": ""
+   }
+  ],
+  "service_type": ""
+ },
+ "/daikin-aircon-servicing/": {
+  "seo_title": "Daikin Aircon Servicing Singapore | W COOL AIRCON",
+  "meta": "Daikin aircon servicing in Singapore: model-aware maintenance, chemical wash, repair & gas checks for iSmile, FTKU wall-mounted, MKS multi-split, SkyAir cassette & ducted, VRV commercial. Book a specialist visit.",
+  "h1": "Daikin Aircon Servicing in Singapore",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "daikin aircon servicing",
+  "pg_class": "pg pg--brand",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Daikin Aircon Servicing",
+    "url": ""
+   }
+  ],
+  "service_type": "Daikin Aircon Servicing"
+ },
+ "/ducted-aircon-services-singapore/": {
+  "seo_title": "Ducted Aircon Servicing Singapore | Concealed System Experts | W COOL",
+  "meta": "Ducted aircon servicing in Singapore: access planning for concealed units, duct inspection & cleaning, filter schedules, insulation checks.",
+  "h1": "Ducted Aircon Services — Care for Concealed Systems",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "ducted aircon servicing singapore",
+  "pg_class": "pg pg--solutions",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Commercial",
+    "url": ""
+   },
+   {
+    "label": "Ducted Aircon Services",
+    "url": ""
+   }
+  ],
+  "service_type": "Ducted Aircon Services"
+ },
+ "/fujitsu-aircon-servicing/": {
+  "seo_title": "Fujitsu Aircon Servicing Singapore | W COOL AIRCON",
+  "meta": "Fujitsu aircon servicing in Singapore: model-aware maintenance, chemical wash, repair & gas checks for ASTG wall-mounted & multi-split series. Book a specialist visit.",
+  "h1": "Fujitsu Aircon Servicing in Singapore",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "fujitsu aircon servicing",
+  "pg_class": "pg pg--brand",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Fujitsu Aircon Servicing",
+    "url": ""
+   }
+  ],
+  "service_type": "Fujitsu Aircon Servicing"
+ },
+ "/hdb-aircon-servicing/": {
+  "seo_title": "HDB Aircon Servicing & Installation Singapore | W COOL AIRCON",
+  "meta": "HDB aircon servicing & installation: aircon ledge expertise, System 2–4 packages for flats, PUB-compliant drainage. BTO & resale experience.",
+  "h1": "HDB Aircon Services — Built Around How HDB Flats Actually Work",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "hdb aircon servicing",
+  "pg_class": "pg pg--solutions",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Residential",
+    "url": ""
+   },
+   {
+    "label": "HDB Aircon Services",
+    "url": ""
+   }
+  ],
+  "service_type": "HDB Aircon Services"
+ },
+ "/": {
+  "seo_title": "Aircon Servicing, Repair & Installation Singapore | W COOL AIRCON",
+  "meta": "W COOL AIRCON: transparent per-unit aircon servicing, repair & installation across Singapore. HDB, condo & commercial. WhatsApp us for a quote.",
+  "h1": "Aircon Services Singapore — Servicing, Repair & Installation Done Properly.",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "FAQPage",
+   "HVACBusiness",
+   "WebSite"
+  ],
+  "primary_keyword": "aircon services singapore",
+  "pg_class": "",
+  "crumbs": [],
+  "service_type": ""
+ },
+ "/landed-property-aircon-servicing/": {
+  "seo_title": "Landed Property Aircon Servicing Singapore | W COOL AIRCON",
+  "meta": "Aircon servicing for landed homes in Singapore: multi-storey systems, ducted setups, System 4–5 maintenance planning. Whole-home care.",
+  "h1": "Landed Property Aircon Services — Whole-Home Cooling Cared For",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "landed property aircon servicing",
+  "pg_class": "pg pg--solutions",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Residential",
+    "url": ""
+   },
+   {
+    "label": "Landed Property Aircon Services",
+    "url": ""
+   }
+  ],
+  "service_type": "Landed Property Aircon Services"
+ },
+ "/midea-aircon-servicing/": {
+  "seo_title": "Midea Aircon Servicing Singapore | W COOL AIRCON",
+  "meta": "Midea aircon servicing in Singapore: model-aware maintenance, chemical wash, repair & gas checks for Midea wall-mounted & multi-split budget models. Book a specialist visit.",
+  "h1": "Midea Aircon Servicing in Singapore",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "midea aircon servicing",
+  "pg_class": "pg pg--brand",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Midea Aircon Servicing",
+    "url": ""
+   }
+  ],
+  "service_type": "Midea Aircon Servicing"
+ },
+ "/mitsubishi-electric-aircon-servicing/": {
+  "seo_title": "Mitsubishi Electric Aircon Servicing Singapore | W COOL AIRCON",
+  "meta": "Mitsubishi Electric aircon servicing in Singapore: model-aware maintenance, chemical wash, repair & gas checks for Starmex series, MSY/MUY wall-mounted, multi-split, City Multi (commercial). Book a specialist visit.",
+  "h1": "Mitsubishi Electric Aircon Servicing in Singapore",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "mitsubishi aircon servicing",
+  "pg_class": "pg pg--brand",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Mitsubishi Electric Aircon Servicing",
+    "url": ""
+   }
+  ],
+  "service_type": "Mitsubishi Electric Aircon Servicing"
+ },
+ "/mitsubishi-heavy-industries-aircon-servicing/": {
+  "seo_title": "Mitsubishi Heavy Industries Aircon Servicing Singapore | W COOL AIRCON",
+  "meta": "Mitsubishi Heavy Industries aircon servicing in Singapore: model-aware maintenance, chemical wash, repair & gas checks for SRK/SCM series wall-mounted & multi-split. Book a specialist visit.",
+  "h1": "Mitsubishi Heavy Industries Aircon Servicing in Singapore",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "mitsubishi heavy industries aircon servicing",
+  "pg_class": "pg pg--brand",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Mitsubishi Heavy Industries Aircon Servicing",
+    "url": ""
+   }
+  ],
+  "service_type": "Mitsubishi Heavy Industries Aircon Servicing"
+ },
+ "/office-aircon-servicing/": {
+  "seo_title": "Office Aircon Servicing Singapore | After-Hours Available | W COOL",
+  "meta": "Office aircon servicing in Singapore: 24/7 scheduling, meeting-room & server-room care, quarterly maintenance for workplaces.",
+  "h1": "Office Aircon Servicing — Scheduled Around Your Workday",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "office aircon servicing",
+  "pg_class": "pg pg--solutions",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Commercial",
+    "url": ""
+   },
+   {
+    "label": "Office Aircon Servicing",
+    "url": ""
+   }
+  ],
+  "service_type": "Office Aircon Servicing"
+ },
+ "/our-work/": {
+  "seo_title": "Our Aircon Service Work in Singapore | Before & After | W COOL AIRCON",
+  "meta": "See real W COOL AIRCON jobs across Singapore — servicing, chemical washes, repairs & installations. Before/after photos with job context.",
+  "h1": "Our Work — Real Jobs Across Singapore",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "primary_keyword": "aircon servicing project gallery singapore",
+  "pg_class": "pg pg--info pg--work",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Our Work / Projects",
+    "url": ""
+   }
+  ],
+  "service_type": ""
+ },
+ "/panasonic-aircon-servicing/": {
+  "seo_title": "Panasonic Aircon Servicing Singapore | W COOL AIRCON",
+  "meta": "Panasonic aircon servicing in Singapore: model-aware maintenance, chemical wash, repair & gas checks for CS/CS-series wall-mounted, inverter multi-split, nanoe-equipped models. Book a specialist visit.",
+  "h1": "Panasonic Aircon Servicing in Singapore",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "panasonic aircon servicing",
+  "pg_class": "pg pg--brand",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Panasonic Aircon Servicing",
+    "url": ""
+   }
+  ],
+  "service_type": "Panasonic Aircon Servicing"
+ },
+ "/privacy-policy/": {
+  "seo_title": "Privacy Policy",
+  "meta": "Privacy Policy",
+  "h1": "Privacy Policy",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList"
+  ],
+  "primary_keyword": "N/A – Utility Page",
+  "pg_class": "pg pg--info",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Privacy Policy",
+    "url": ""
+   }
+  ],
+  "service_type": ""
+ },
+ "/promotions/": {
+  "seo_title": "Aircon Service Promotions & Offers | W COOL AIRCON Singapore",
+  "meta": "Current W COOL AIRCON promotions for aircon servicing & installation in Singapore. Real offers, clear terms, no fake countdowns.",
+  "h1": "Current Promotions",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "primary_keyword": "aircon servicing promotion singapore",
+  "pg_class": "pg pg--info pg--promotions",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Promotions",
+    "url": ""
+   }
+  ],
+  "service_type": ""
+ },
+ "/reviews/": {
+  "seo_title": "Customer Reviews & Testimonials | W COOL AIRCON Singapore",
+  "meta": "Read what Singapore customers say about W COOL AIRCON aircon servicing, repair & installation. Genuine, verified reviews only.",
+  "h1": "Real Reviews from Real Customers",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage"
+  ],
+  "primary_keyword": "aircon servicing reviews singapore",
+  "pg_class": "pg pg--info pg--reviews",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Customer Reviews",
+    "url": ""
+   }
+  ],
+  "service_type": ""
+ },
+ "/services/": {
+  "seo_title": "Aircon Services Singapore | Servicing, Repair, Installation | W COOL AIRCON",
+  "meta": "All W COOL AIRCON services in Singapore: servicing, chemical wash, repair, gas, installation, maintenance contracts — transparent per-unit pricing and honest advice.",
+  "h1": "Every Aircon Service in Singapore — One Honest Team",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "CollectionPage"
+  ],
+  "primary_keyword": "aircon services singapore",
+  "pg_class": "pg pg--hub",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "All Services Hub",
+    "url": ""
+   }
+  ],
+  "service_type": ""
+ },
+ "/terms-of-service/": {
+  "seo_title": "Terms of Service",
+  "meta": "Terms of Service",
+  "h1": "Terms of Service",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList"
+  ],
+  "primary_keyword": "",
+  "pg_class": "pg pg--info",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Terms of Service",
+    "url": ""
+   }
+  ],
+  "service_type": ""
+ },
+ "/toshiba-aircon-servicing/": {
+  "seo_title": "Toshiba Aircon Servicing Singapore | W COOL AIRCON",
+  "meta": "Toshiba aircon servicing in Singapore: model-aware maintenance, chemical wash, repair & gas checks for RAS-series wall-mounted & multi-split. Book a specialist visit.",
+  "h1": "Toshiba Aircon Servicing in Singapore",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "toshiba aircon servicing",
+  "pg_class": "pg pg--brand",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Services",
+    "url": "https://wcoolaircon.com/services/"
+   },
+   {
+    "label": "Toshiba Aircon Servicing",
+    "url": ""
+   }
+  ],
+  "service_type": "Toshiba Aircon Servicing"
+ },
+ "/vrv-vrf-aircon-services-singapore/": {
+  "seo_title": "VRV / VRF Aircon Servicing Singapore | Multi-Zone Systems | W COOL",
+  "meta": "VRV & VRF aircon servicing in Singapore: multi-zone refrigerant circuits, centralised control care, scheduled maintenance for Daikin VRV & similar systems.",
+  "h1": "VRV / VRF System Servicing — Multi-Zone Complexity, Handled",
+  "noindex": true,
+  "og_image": "https://wcoolaircon.com/assets/images/hero.jpg",
+  "schema_types": [
+   "BreadcrumbList",
+   "FAQPage",
+   "Service"
+  ],
+  "primary_keyword": "vrv aircon servicing singapore",
+  "pg_class": "pg pg--solutions",
+  "crumbs": [
+   {
+    "label": "Home",
+    "url": "https://wcoolaircon.com/"
+   },
+   {
+    "label": "Commercial",
+    "url": ""
+   },
+   {
+    "label": "VRV / VRF Aircon Services",
+    "url": ""
+   }
+  ],
+  "service_type": "VRV / VRF Aircon Services"
+ }
+}

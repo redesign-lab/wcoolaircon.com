@@ -1,0 +1,100 @@
+/*
+ * Editor-only tweaks. main.css is loaded into the editor via add_editor_style,
+ * so blocks already look like the frontend; this file adds editor chrome.
+ */
+
+/* Block frames */
+.wcool-inner-frame {
+	min-height: 60px;
+	padding: 4px;
+	outline: 1px dashed rgba(18, 48, 72, 0.35);
+	border-radius: 10px;
+}
+.wcool-editor-frame {
+	padding: 16px;
+	border: 1px dashed rgba(18, 48, 72, 0.35);
+	border-radius: 10px;
+	color: #51657a;
+	font-size: 14px;
+}
+.wcool-form-mock {
+	opacity: 0.95;
+	border: 1px dashed rgba(255, 255, 255, 0.4);
+	border-radius: 10px;
+	padding: 16px;
+}
+.wcool-form-note {
+	color: #ffe9a8;
+	font-size: 13px;
+	margin: 0 0 10px;
+}
+
+/* Repeater (Inspector) */
+.wcool-rep {
+	margin: 8px 0 16px;
+	border-top: 1px solid #e5e9ee;
+	padding-top: 8px;
+}
+.wcool-rep-label {
+	font-weight: 600;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #51657a;
+	margin-bottom: 6px;
+}
+.wcool-rep-row {
+	border: 1px solid #e5e9ee;
+	border-radius: 8px;
+	padding: 8px;
+	margin-bottom: 8px;
+	background: #f8fafc;
+}
+.wcool-rep-actions {
+	display: flex;
+	gap: 6px;
+	justify-content: flex-end;
+}
+.wcool-img-prev {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+	margin: 6px 0;
+	border: 1px solid #e5e9ee;
+}
+.wcool-img-prev-tiny {
+	height: 28px;
+	width: auto;
+	display: inline-block;
+	vertical-align: middle;
+}
+.wcool-img-ph {
+	background: #eef3f7;
+	border: 1px dashed #b9c7d4;
+	border-radius: 10px;
+	min-height: 120px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #7b8fa3;
+	font-size: 13px;
+}
+.wcool-field-label {
+	font-weight: 600;
+	font-size: 12px;
+	color: #51657a;
+	margin-top: 8px;
+}
+.wcool-img-field {
+	margin-bottom: 8px;
+}
+
+/* Keep editor typography close to the frontend */
+.editor-styles-wrapper {
+	font-family: 'Inter', system-ui, sans-serif;
+}
+.editor-styles-wrapper .pg-hero__title,
+.editor-styles-wrapper .hero__title {
+	color: #fff;
+}
