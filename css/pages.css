@@ -196,6 +196,7 @@
   padding-bottom:clamp(40px,6vw,72px);
   align-items:start;
 }
+.pg__layout > *{min-width:0}
 .pg__layout--narrow{max-width:min(1080px,100% - var(--gutter)*2)}
 .pg__wide{padding-top:clamp(34px,5vw,60px);padding-bottom:clamp(40px,6vw,72px)}
 
