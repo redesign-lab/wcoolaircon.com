@@ -527,6 +527,10 @@ def convert_page_hero(hero, page_path, path):
     h1 = hero.find('h1')
     attrs['title'] = el_html(h1, page_path) if h1 else ''
 
+    badge = hero.find(class_='pg-hero__badge')
+    if badge:
+        attrs['badge'] = badge.get_text(' ', strip=True)
+
     lede = hero.find(class_='pg-hero__lede')
     if lede:
         attrs['lede'] = el_html(lede, page_path)
@@ -600,7 +604,28 @@ def convert_brandbar(el, page_path, path):
 
 
 def convert_sidebar(aside, page_path, path):
-    attrs = {'toc': True}
+    attrs = {'toc': bool(aside.find('details', class_='side__toc'))}
+    card = aside.find('div', class_='side__card')
+    if card:
+        office = {}
+        label = card.find(class_='side__label')
+        if label:
+            office['label'] = label.get_text(' ', strip=True)
+        para = card.find('p')
+        if para:
+            office['text'] = para.get_text(' ', strip=True)
+        btns = []
+        for a in card.find_all('a', class_='btn'):
+            cls = ' '.join(a.get('class', []))
+            variant = 'navy'
+            if 'ghost-dark' in cls:
+                variant = 'ghost-dark'
+            btns.append({'text': a.get_text(' ', strip=True),
+                         'url': abs_url(a.get('href', ''), page_path),
+                         'variant': variant})
+        if btns:
+            office['buttons'] = btns
+        attrs['office'] = office
     price = aside.find(class_='side__price')
     if price:
         label = price.find(class_='side__label')

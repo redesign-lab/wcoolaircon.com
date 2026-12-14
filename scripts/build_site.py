@@ -916,8 +916,9 @@ def clean_rate(text: str) -> str:
     """Strip internal strategy notes (competitor analysis, approval flags)
     from the CSV's Recommended_Pricing column before public display."""
     t = (text or "").strip()
-    for marker in ("POSITIONING LOGIC", "Market (Dec 2026", "Market context",
-                   "Market (Dec", "sourced — see Research", "Research Sources"):
+    for marker in ("POSITIONING LOGIC", "Market analysis", "Market (Dec 2026",
+                   "Market context", "Market (Dec", "sourced — see Research",
+                   "Research Sources"):
         i = t.find(marker)
         if i != -1:
             t = t[:i]
