@@ -74,11 +74,11 @@ Canonical + `og:url`: সব পেজে `https://wcoolaircon.com/…` (প্�
 | Kind | Classes | কাঠামো |
 |------|---------|--------|
 | Skip link | `.skip-link` | প্রথম এলিমেন্ট, sr-only → focus |
-| Topbar | `.topbar > .container .topbar__inner` | ঠিকানা (map icon) + right (phone, hours, EN) |
+| Topbar | `.topbar > .container .topbar__inner` | ঠিকানা (map icon) + right: `tel:` ও `mailto:` লিংক (কোনো hours/EN toggle নেই) |
 | Header | `.header` (sticky, `.is-stuck`) > `.container .header__inner` | `.brand` (logo+text, `custom-logo` হবে) · `.nav > .nav__list` (Services/Solutions/Areas = `.has-mega` + `.chev`; Pricing/Blog/About = `.nav__item--plain`) · `.nav__cta` = `.header__phone` (icon+টেলিংক) + `.btn--wa-icon` (44×44) + `.btn--teal` Book Now → `booking` · `.header__callbtn` (মোবাইল ডানে) · `.burger` (৩ লাইন) |
-| Mega menus | `.mega.mega--services` (৪ কলাম: ২২ লিংক + `.mega__lead` কার্ড + ৭ ব্র্যান্ড ছবি), `.mega--solutions` (২ কলাম ৯টি + ২ কলাম ৭টি), `.mega--areas` (৪০ এলাকা চিপ, `.mega__panel--wide`) | মোবাইলে `.mega__close` |
+| Mega menus | `.mega.mega--services` (৪ কলাম: ২২ লিংক + `.mega__lead` কার্ড + ৭ ব্র্যান্ড ছবি), `.mega--solutions` (২ কলাম ৯টি + ২ কলাম ৭টি), `.mega--areas` (৪০ এলাকা চিপ, `.mega__panel--wide`) | বন্ধ: click-outside / ESC / resize (script.js) — আলাদা close বাটন নেই |
 | Mobile drawer | `.nav` → `.nav.is-open` (focus trap, ESC, body scroll lock, `.burger.is-open` + aria-expanded) | |
-| CTA band + form | `.talk` (সব পেজে ১টি) > `.talk__media` (bg `cta.jpg`, `.talk__scrim`) + `.container .talk__grid` = `.talk__intro` (kicker/title/sub) + `.talk__channels` (WA/Tel/Email/Hours স্ট্যাটাস চিপ) + `.talkform` (৪ ফিল্ড ফর্ম) + `.talk__note` | |
+| CTA band + form | `.talk` (সব পেজে ১টি) > `.talk__media` (bg `cta.jpg`, `.talk__scrim`) + `.container .talk__grid` = `.talk__intro` (kicker/title/sub) + `.talk__channels` (৩টি চ্যানেল: Call / WhatsApp —Fastest reply / Email) + `.talkform` (৪ ফিল্ড ফর্ম) + `.talk__note` | |
 | Footer | `.footer` > `.container .footer__grid` = `.footer__brand` (logo+tag+phone) + ৬টি `.footer__col` (Services/Solutions/Locations/Company/Blog/Support) + `.footer__nap` (address/phone/hours) · `.footer__bottom` (copy, UEN, GST) | |
 | Floating dock | `.dock` = `.dock__btn--wa` + `.dock__btn--book` (সব পেজে, মোবাইলে দুটোই দৃশ্যমান) | |
 | Reveal | `[data-reveal]` + IntersectionObserver (700ms), `html.js` guard | |

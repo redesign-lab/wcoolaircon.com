@@ -18,7 +18,6 @@
 | `WHATSAPP` | `6586278810` → `https://wa.me/6586278810` | WA buttons, dock |
 | Address | `50 Chin Swee Road, #05-05, Thong Chai Building, Singapore 169874` | topbar, footer NAP, schema |
 | UEN / GST | footer-এ যেভাবে আছে হুবহু | footer bottom |
-| Working hours | `Mon–Sat 9am–7pm (Sun closed)` | topbar, talk channels |
 
 সব মান একটাই জায়গায় (`inc/setup.php` constants + Customizer `get_theme_mod` override) — কোথাও hardcode নয়।
 
