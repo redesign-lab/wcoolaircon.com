@@ -438,7 +438,7 @@
   box-shadow:0 0 0 4px rgba(0,166,194,.16);
 }
 .field input:user-invalid,.field textarea:user-invalid{border-color:#d4483d}
-.talkform__submit{width:100%;margin-top:4px}
+.talkform__submit{width:100%;max-width:380px;justify-self:center;margin-top:4px}
 .talkform__note{font-size:.8rem;color:var(--body);margin:0;text-align:center}
 .talkform__hint{
   font-family:var(--font-display);font-weight:700;font-size:.9rem;
