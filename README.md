@@ -1,20 +1,27 @@
 # wcoolaircon.com — Official Website
 
-Premium single-page business website for **W Cool Aircon Engineering Pte. Ltd.**
-(air conditioning services · Singapore · UEN 202655024M)
+Premium multi-page business website for **W Cool Aircon Engineering Pte. Ltd.**
+(air conditioning services · Singapore · UEN 202655024M) — 54 pages generated
+from the master page-spec CSV, plus the hand-built homepage.
 
 ## Structure
 
 ```text
 .
-├── index.html          # Homepage (single page, semantic HTML5)
-├── css/style.css       # Design system + responsive styles (mobile-first)
-├── js/script.js        # Navigation, reveal animations, FAQ, scroll spy
-├── fonts/              # Self-hosted Manrope + Inter (woff2, latin)
-├── assets/
-│   ├── logo/           # Primary / light / icon logo variants + favicons
-│   └── images/         # Art-directed photography (hero, services, areas…)
-├── .nojekyll           # Serve as-is on GitHub Pages
+├── index.html              # Homepage (hand-built; chrome synced by generator)
+├── services/ …             # Service hub + 14 service pages
+├── hdb-…/ condo-…/ …       # Residential & commercial solution pages
+├── daikin-…/ panasonic-…/  # Brand pages (7)
+├── aircon-servicing-price/ # Pricing pages (2)
+├── aircon-servicing-<area>/# Location pages (10)
+├── about-us/ contact-us/ booking/ reviews/ our-work/ promotions/
+├── blog/                   # Blog hub (post pages: separate content file)
+├── privacy-policy/ terms-of-service/
+├── css/style.css           # Phase-1 design system (homepage)
+├── css/pages.css           # Interior components (mega-menu, heroes, forms…)
+├── js/script.js            # Nav, mega-menu, reveal, FAQ, WhatsApp form hand-off
+├── scripts/build_site.py   # CSV → HTML generator (51 pages + legal + sitemap)
+├── fonts/ assets/ .nojekyll sitemap.xml robots.txt
 └── README.md
 ```
 
