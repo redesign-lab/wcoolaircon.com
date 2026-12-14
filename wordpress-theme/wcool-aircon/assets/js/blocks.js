@@ -354,6 +354,52 @@
 	};
 
 	// --- Page hero ---
+	edits[ 'wcool/heading' ] = function ( props ) {
+		var a = props.attributes;
+		return [
+			Ins( props, 'Heading',
+				el( TextControl, { label: 'Anchor id', value: a.id || '', onChange: function ( v ) { up( props, { id: v } ); } } ),
+				el( SelectControl, {
+					label: 'Level',
+					value: String( a.level || 2 ),
+					options: [ { value: '2', label: 'H2' }, { value: '3', label: 'H3' }, { value: '4', label: 'H4' } ],
+					onChange: function ( v ) { up( props, { level: parseInt( v, 10 ) } ); },
+				} )
+			),
+			el( 'h' + ( a.level || 2 ), { className: a.className || null, id: a.id || null },
+				RT( props, 'content', { tag: 'span' } ) ),
+		];
+	};
+
+	edits[ 'wcool/about-split' ] = function ( props ) {
+		var a = props.attributes;
+		return [
+			Ins( props, 'About split',
+				el( 'div', {}, ImageField( props, 'Photo' ) ),
+				el( TextControl, { label: 'Kicker', value: a.kicker || '', onChange: function ( v ) { up( props, { kicker: v } ); } } ),
+				el( TextareaControl, { label: 'Title (HTML ok)', value: a.title || '', onChange: function ( v ) { up( props, { title: v } ); } } ),
+				el( TextareaControl, { label: 'Lead', value: a.lead || '', onChange: function ( v ) { up( props, { lead: v } ); } } ),
+				el( TextareaControl, { label: 'Body', value: a.body || '', onChange: function ( v ) { up( props, { body: v } ); } } ),
+				el( Repeater, { label: 'Points', value: a.points || [], fields: null, onChange: function ( v ) { up( props, { points: v } ); } } ),
+				el( TextControl, { label: 'Link text', value: a.linkText || '', onChange: function ( v ) { up( props, { linkText: v } ); } } ),
+				el( TextControl, { label: 'Link URL', value: a.linkUrl || '', onChange: function ( v ) { up( props, { linkUrl: v } ); } } )
+			),
+			el( 'section', { className: 'about section' },
+				el( 'div', { className: 'container about__grid' },
+					el( 'div', { className: 'about__visual' }, imgPreview( props ) ),
+					el( 'div', { className: 'about__body' },
+						el( 'p', { className: 'kicker' }, a.kicker || '' ),
+						el( 'h2', { className: 'h2' }, RT( props, 'title', { tag: 'span' } ) ),
+						el( 'p', { className: 'lead' }, RT( props, 'lead', { tag: 'span' } ) ),
+						el( 'ul', { className: 'about__points' }, ( a.points || [] ).map( function ( pt, i ) {
+							return el( 'li', { key: i, className: 'li' }, pt );
+						} ) )
+					)
+				)
+			)
+		];
+	};
+
 	edits[ 'wcool/page-hero' ] = function ( props ) {
 		var a = props.attributes;
 		var children = [
@@ -458,9 +504,10 @@
 					],
 					onChange: function ( v ) { up( props, { icon: v } ); },
 				} ),
-				el( ToggleControl, { label: 'Open in new tab', checked: !! a.newTab, onChange: function ( v ) { up( props, { newTab: v } ); } } )
+				el( ToggleControl, { label: 'Open in new tab', checked: !! a.newTab, onChange: function ( v ) { up( props, { newTab: v } ); } } ),
+				el( TextControl, { label: 'Extra class (btn--lg)', value: a.className || '', onChange: function ( v ) { up( props, { className: v } ); } } )
 			),
-			el( 'p', {}, el( 'a', { className: 'btn btn--' + ( a.variant || 'teal' ), href: a.url || '#' },
+			el( 'p', {}, el( 'a', { className: 'btn btn--' + ( a.variant || 'teal' ) + ( a.className ? ' ' + a.className : '' ), href: a.url || '#' },
 				RT( props, 'text', { tag: 'span', placeholder: 'Button text' } ) ) ),
 		];
 	};
@@ -653,7 +700,10 @@
 				value: props.attributes.variant || 'page',
 				options: [ { value: 'page', label: 'Page FAQ' }, { value: 'home', label: 'Homepage' } ],
 				onChange: function ( v ) { up( props, { variant: v } ); },
-			} )
+			} ),
+			props.attributes.variant === 'home' ? el( TextControl, { label: 'Kicker', value: props.attributes.kicker || '', onChange: function ( v ) { up( props, { kicker: v } ); } } ) : null,
+			props.attributes.variant === 'home' ? el( TextControl, { label: 'Title (HTML ok)', value: props.attributes.title || '', onChange: function ( v ) { up( props, { title: v } ); } } ) : null,
+			props.attributes.variant === 'home' ? el( TextareaControl, { label: 'Intro (HTML ok)', value: props.attributes.intro || '', onChange: function ( v ) { up( props, { intro: v } ); } } ) : null
 		);
 	} );
 	edits[ 'wcool/price-strip' ] = parentEdit( null );
@@ -668,7 +718,7 @@
 			el( SelectControl, {
 				label: 'Variant',
 				value: props.attributes.variant || 'chips',
-				options: [ { value: 'chips', label: 'Chip wall' }, { value: 'areas', label: 'Areas chips' } ],
+				options: [ { value: 'chips', label: 'Chip wall' }, { value: 'areas', label: 'Areas chips' }, { value: 'brandbar', label: 'Brand bar' } ],
 				onChange: function ( v ) { up( props, { variant: v } ); },
 			} )
 		);
@@ -783,9 +833,10 @@
 		return [
 			Ins( props, 'Chip',
 				el( TextControl, { label: 'URL (empty = plain text chip)', value: a.url || '', onChange: function ( v ) { up( props, { url: v } ); } } ),
-				el( ToggleControl, { label: 'Accent style', checked: !! a.accent, onChange: function ( v ) { up( props, { accent: v } ); } } )
+				el( ToggleControl, { label: 'Accent style', checked: !! a.accent, onChange: function ( v ) { up( props, { accent: v } ); } } ),
+				el( ToggleControl, { label: 'Current page marker', checked: !! a.current, onChange: function ( v ) { up( props, { current: v } ); } } )
 			),
-			el( 'li', { className: a.accent ? 'areas__chip--accent' : null },
+			el( 'li', { className: a.accent ? 'areas__chip--accent' : ( a.current ? 'is-current' : null ) },
 				RT( props, 'label', { tag: a.url ? 'span' : 'span', placeholder: 'Chip label' } )
 			),
 		];

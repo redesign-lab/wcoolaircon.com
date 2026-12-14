@@ -70,6 +70,67 @@ window.WCOOL_BLOCKS = {
         },
         "inner": false
     },
+    "wcool/heading": {
+        "title": "Heading (with anchor)",
+        "icon": "heading",
+        "attrs": {
+            "level": {
+                "type": "number",
+                "default": 2
+            },
+            "content": {
+                "type": "string"
+            },
+            "id": {
+                "type": "string"
+            },
+            "className": {
+                "type": "string"
+            }
+        },
+        "inner": false
+    },
+    "wcool/about-split": {
+        "title": "About split",
+        "icon": "align-pull-left",
+        "attrs": {
+            "kicker": {
+                "type": "string"
+            },
+            "title": {
+                "type": "string"
+            },
+            "lead": {
+                "type": "string"
+            },
+            "body": {
+                "type": "string"
+            },
+            "points": {
+                "type": "array",
+                "default": []
+            },
+            "linkText": {
+                "type": "string"
+            },
+            "linkUrl": {
+                "type": "string"
+            },
+            "className": {
+                "type": "string"
+            },
+            "imageId": {
+                "type": "number"
+            },
+            "imageUrl": {
+                "type": "string"
+            },
+            "imageAlt": {
+                "type": "string"
+            }
+        },
+        "inner": false
+    },
     "wcool/section": {
         "title": "Section",
         "icon": "archive",
@@ -348,6 +409,15 @@ window.WCOOL_BLOCKS = {
             "variant": {
                 "type": "string",
                 "default": "page"
+            },
+            "kicker": {
+                "type": "string"
+            },
+            "title": {
+                "type": "string"
+            },
+            "intro": {
+                "type": "string"
             },
             "className": {
                 "type": "string"

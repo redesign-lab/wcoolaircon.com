@@ -69,6 +69,35 @@ function wcool_block_specs() {
 		),
 
 		// ---------- Generic wrapper ----------
+		'wcool/heading'      => array(
+			'title'   => __( 'Heading (with anchor)', 'wcool-aircon' ),
+			'icon'    => 'heading',
+			'dynamic' => true,
+			'attrs'   => array(
+				'level'     => array( 'type' => 'number', 'default' => 2 ),
+				'content'   => array( 'type' => 'string' ),
+				'id'        => array( 'type' => 'string' ),
+				'className' => array( 'type' => 'string' ),
+			),
+		),
+		'wcool/about-split'  => array(
+			'title'   => __( 'About split', 'wcool-aircon' ),
+			'icon'    => 'align-pull-left',
+			'dynamic' => true,
+			'attrs'   => array_merge(
+				array(
+					'kicker'    => array( 'type' => 'string' ),
+					'title'     => array( 'type' => 'string' ),
+					'lead'      => array( 'type' => 'string' ),
+					'body'      => array( 'type' => 'string' ),
+					'points'    => array( 'type' => 'array', 'default' => array() ),
+					'linkText'  => array( 'type' => 'string' ),
+					'linkUrl'   => array( 'type' => 'string' ),
+					'className' => array( 'type' => 'string' ),
+				),
+				$img
+			),
+		),
 		'wcool/section'      => array(
 			'title'      => __( 'Section', 'wcool-aircon' ),
 			'icon'       => 'archive',
@@ -110,7 +139,7 @@ function wcool_block_specs() {
 				'icon'    => array( 'type' => 'string', 'default' => '' ),
 				'className' => array( 'type' => 'string' ),
 			),
-		),
+		),  // button: className = extra modifier e.g. btn--lg
 		'wcool/cta-band'     => array(
 			'title'   => __( 'CTA band', 'wcool-aircon' ),
 			'icon'    => 'megaphone',
@@ -235,6 +264,9 @@ function wcool_block_specs() {
 			'inner'   => true,
 			'attrs'   => array(
 				'variant'  => array( 'type' => 'string', 'default' => 'page' ),
+				'kicker'   => array( 'type' => 'string' ),
+				'title'    => array( 'type' => 'string' ),
+				'intro'    => array( 'type' => 'string' ),
 				'className'=> array( 'type' => 'string' ),
 			),
 		),
@@ -306,6 +338,7 @@ function wcool_block_specs() {
 				'label'   => array( 'type' => 'string' ),
 				'url'     => array( 'type' => 'string' ),
 				'accent'  => array( 'type' => 'boolean', 'default' => false ),
+				'current' => array( 'type' => 'boolean', 'default' => false ),
 			),
 		),
 
@@ -415,6 +448,8 @@ function wcool_register_blocks() {
 	// Render callbacks for dynamic blocks (function_exists guard per guide).
 	$renders = array(
 		'wcool/hero'             => 'wcool_render_hero',
+		'wcool/heading'          => 'wcool_render_heading',
+		'wcool/about-split'      => 'wcool_render_about_split',
 		'wcool/page-hero'        => 'wcool_render_page_hero',
 		'wcool/section'          => 'wcool_render_section',
 		'wcool/media-block'      => 'wcool_render_media_block',

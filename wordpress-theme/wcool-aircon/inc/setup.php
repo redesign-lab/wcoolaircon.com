@@ -142,6 +142,21 @@ function wcool_meta_tags() {
 add_action( 'wp_head', 'wcool_meta_tags', 2 );
 
 /**
+ * Document title = static <title> when Rank Math is not active.
+ */
+function wcool_document_title( $title ) {
+	if ( wcool_seo_active() || ! is_singular() ) {
+		return $title;
+	}
+	$pd = wcool_page_data_current();
+	if ( $pd && ! empty( $pd['seo_title'] ) ) {
+		return $pd['seo_title'];
+	}
+	return $title;
+}
+add_filter( 'pre_get_document_title', 'wcool_document_title', 20 );
+
+/**
  * og:/twitter: tags when Rank Math is not active (static site parity).
  */
 function wcool_og_tags() {
@@ -155,7 +170,7 @@ function wcool_og_tags() {
 	$title = ! empty( $pd['seo_title'] ) ? $pd['seo_title'] : wp_get_document_title();
 	$desc  = ! empty( $pd['meta'] ) ? $pd['meta'] : '';
 	$url   = home_url( add_query_arg( array() ) );
-	$img   = WCOOL_URI . '/assets/images/hero.jpg';
+	$img   = ! empty( $pd['og_image'] ) ? WCOOL_URI . $pd['og_image'] : WCOOL_URI . '/assets/images/hero.jpg';
 	echo '<meta property="og:title" content="' . esc_attr( $title ) . '" />' . "\n";
 	echo '<meta property="og:description" content="' . esc_attr( $desc ) . '" />' . "\n";
 	echo '<meta property="og:url" content="' . esc_url( $url ) . '" />' . "\n";

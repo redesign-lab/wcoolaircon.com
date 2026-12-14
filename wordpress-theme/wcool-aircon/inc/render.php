@@ -66,6 +66,9 @@ function wcool_btn( $b ) {
 	$new_tab = ! empty( $b['newTab'] );
 	$icon    = isset( $b['icon'] ) && $b['icon'] ? $b['icon'] : '';
 	$cls     = 'btn btn--' . sanitize_html_class( $variant );
+	if ( ! empty( $b['className'] ) ) {
+		$cls .= ' ' . trim( preg_replace( '/[^a-zA-Z0-9 _-]/', '', $b['className'] ) );
+	}
 	$target  = $new_tab ? ' target="_blank" rel="noopener"' : '';
 	$icon_html = $icon ? wcool_icon( $icon ) : '';
 	return '<a class="' . esc_attr( $cls ) . '" href="' . esc_url( $url ) . '"' . $target . '>'
@@ -165,6 +168,29 @@ function wcool_render_hero( $attrs ) {
 }
 
 /**
+ * Breadcrumb <nav> markup.
+ *
+ * @param array $crumbs List of {label,url}.
+ * @return string
+ */
+function wcool_crumbs_html( $crumbs ) {
+	if ( ! $crumbs ) {
+		return '';
+	}
+	$out = '<nav aria-label="Breadcrumb" class="crumbs"><ol>';
+	foreach ( $crumbs as $i => $c ) {
+		$last = ( $i === count( $crumbs ) - 1 );
+		if ( $last || empty( $c['url'] ) ) {
+			$out .= '<li aria-current="page">' . esc_html( $c['label'] ) . '</li>';
+		} else {
+			$out .= '<li><a href="' . esc_url( $c['url'] ) . '">' . esc_html( $c['label'] ) . '</a></li>';
+		}
+	}
+	$out .= '</ol></nav>';
+	return $out;
+}
+
+/**
  * Interior page hero (all variants).
  */
 function wcool_render_page_hero( $attrs ) {
@@ -173,23 +199,30 @@ function wcool_render_page_hero( $attrs ) {
 	$actions = isset( $attrs['actions'] ) ? $attrs['actions'] : array();
 	$has_img = ! empty( $attrs['imageId'] ) || ! empty( $attrs['imageUrl'] );
 
+	// Solutions pages use the split-hero layout instead of pg-hero.
+	if ( 0 === strpos( $variant, 'split-hero' ) ) {
+		$out  = '<section class="split-hero ' . esc_attr( $variant ) . '">';
+		$out .= $has_img ? '<div class="split-hero__media">' . wcool_img( $attrs, 'img' ) . '</div>' : '';
+		$out .= '<div class="split-hero__body"><div class="container">';
+		$out .= wcool_crumbs_html( $crumbs );
+		if ( ! empty( $attrs['eyebrow'] ) ) {
+			$out .= '<p class="kicker kicker--light"><span class="kicker__line"></span>'
+				. esc_html( $attrs['eyebrow'] ) . '</p>';
+		}
+		$out .= '<h1 class="pg-hero__title">' . wp_kses_post( $attrs['title'] ?? '' ) . '</h1>';
+		if ( ! empty( $attrs['lede'] ) ) {
+			$out .= '<p class="pg-hero__lede">' . wp_kses_post( $attrs['lede'] ) . '</p>';
+		}
+		$out .= '</div></div></section>';
+		return $out;
+	}
+
 	$out  = '<section class="pg-hero pg-hero--' . sanitize_html_class( $variant ) . '">';
 	if ( $has_img ) {
 		$out .= '<div class="pg-hero__bg" aria-hidden="true">' . wcool_img( $attrs, 'img' ) . '</div>';
 	}
 	$out .= '<div class="container pg-hero__inner">';
-	if ( $crumbs ) {
-		$out .= '<nav aria-label="Breadcrumb" class="crumbs"><ol>';
-		foreach ( $crumbs as $i => $c ) {
-			$last = ( $i === count( $crumbs ) - 1 );
-			if ( $last || empty( $c['url'] ) ) {
-				$out .= '<li aria-current="page">' . esc_html( $c['label'] ) . '</li>';
-			} else {
-				$out .= '<li><a href="' . esc_url( $c['url'] ) . '">' . esc_html( $c['label'] ) . '</a></li>';
-			}
-		}
-		$out .= '</ol></nav>';
-	}
+	$out .= wcool_crumbs_html( $crumbs );
 	if ( ! empty( $attrs['eyebrow'] ) ) {
 		$out .= '<p class="kicker kicker--light pg-hero__eyebrow"><span class="kicker__line"></span>'
 			. esc_html( $attrs['eyebrow'] ) . '</p>';
@@ -212,6 +245,61 @@ function wcool_render_page_hero( $attrs ) {
 /* ---------------------------------------------------------------------------
  * Generic section + content pieces
  * ------------------------------------------------------------------------- */
+
+/**
+ * Heading with anchor id (TOC targets) — levels 2-4.
+ */
+function wcool_render_heading( $attrs ) {
+	$level   = ! empty( $attrs['level'] ) ? (int) $attrs['level'] : 2;
+	$level   = max( 2, min( 4, $level ) );
+	$class  = ! empty( $attrs['className'] ) ? trim( $attrs['className'] ) : '';
+	$cls    = $class ? ' class="' . esc_attr( $class ) . '"' : '';
+	$id     = ! empty( $attrs['id'] ) ? ' id="' . esc_attr( $attrs['id'] ) . '"' : '';
+	return '<h' . $level . $cls . $id . '>'
+		. wp_kses_post( $attrs['content'] ?? '' ) . '</h' . $level . '>';
+}
+
+/**
+ * About split (homepage): visual + badge, body copy with points.
+ */
+function wcool_render_about_split( $attrs ) {
+	$points = (array) ( $attrs['points'] ?? array() );
+	$out    = '<section class="about section">';
+	$out   .= '<div class="container about__grid">';
+	$out   .= '<div class="about__visual">' . wcool_img( $attrs, 'img' );
+	if ( ! empty( $attrs['badge'] ) ) {
+		$badge = (array) $attrs['badge'];
+		$out  .= '<div class="about__badge"><span class="about__badge-label">'
+			. esc_html( $badge['label'] ?? '' ) . '</span><strong>'
+			. esc_html( $badge['value'] ?? '' ) . '</strong><span class="about__badge-sub">'
+			. esc_html( $badge['sub'] ?? '' ) . '</span></div>';
+	}
+	$out .= '</div><div class="about__body">';
+	$out .= '<p class="kicker"><span class="kicker__line"></span>' . esc_html( $attrs['kicker'] ?? '' ) . '</p>';
+	$out .= '<h2 class="h2">' . wp_kses_post( $attrs['title'] ?? '' ) . '</h2>';
+	$out .= '<p class="lead">' . wp_kses_post( $attrs['lead'] ?? '' ) . '</p>';
+	if ( ! empty( $attrs['body'] ) ) {
+		$out .= '<p class="p">' . wp_kses_post( $attrs['body'] ) . '</p>';
+	}
+	if ( $points ) {
+		$out .= '<ul class="about__points">';
+		foreach ( $points as $li ) {
+			$out .= '<li class="li">' . wp_kses_post( $li ) . '</li>';
+		}
+		$out .= '</ul>';
+	}
+	if ( ! empty( $attrs['linkUrl'] ) ) {
+		$out .= wcool_btn(
+			array(
+				'text'    => $attrs['linkText'] ?? '',
+				'url'     => $attrs['linkUrl'],
+				'variant' => 'outline',
+			)
+		);
+	}
+	$out .= '</div></div></section>';
+	return $out;
+}
 
 /**
  * Generic <section> wrapper around inner blocks (className = static classes).
@@ -483,14 +571,31 @@ function wcool_render_value_item( $attrs ) {
  * FAQ list — details/summary everywhere (homepage + page variants).
  */
 function wcool_render_faq( $attrs, $block ) {
-	$class = 'faq__list';
-	if ( 'page' === ( $attrs['variant'] ?? 'page' ) ) {
-		$class .= ' faq__list--page';
+	$variant = $attrs['variant'] ?? 'page';
+	$list    = '';
+	if ( 'page' === $variant ) {
+		$class = 'faq__list faq__list--page';
+		if ( ! empty( $attrs['className'] ) ) {
+			$class .= ' ' . trim( $attrs['className'] );
+		}
+		$list = '<div class="' . esc_attr( $class ) . '">' . wcool_inner( $block ) . '</div>';
+	} else {
+		$list = '<div class="faq__list">' . wcool_inner( $block ) . '</div>';
+		$head = '<header class="section__head faq__head"><div>';
+		if ( ! empty( $attrs['kicker'] ) ) {
+			$head .= '<p class="kicker"><span class="kicker__line"></span>' . esc_html( $attrs['kicker'] ) . '</p>';
+		}
+		if ( ! empty( $attrs['title'] ) ) {
+			$head .= '<h2 class="h2">' . wp_kses_post( $attrs['title'] ) . '</h2>';
+		}
+		$head .= '</div>';
+		if ( ! empty( $attrs['intro'] ) ) {
+			$head .= '<p class="section__intro">' . wp_kses_post( $attrs['intro'] ) . '</p>';
+		}
+		$head .= '</header>';
+		return '<section class="faq section"><div class="container faq__grid">' . $head . $list . '</div></section>';
 	}
-	if ( ! empty( $attrs['className'] ) ) {
-		$class .= ' ' . trim( $attrs['className'] );
-	}
-	return '<div class="' . esc_attr( $class ) . '">' . wcool_inner( $block ) . '</div>';
+	return $list;
 }
 
 /**
@@ -549,6 +654,15 @@ function wcool_render_rel_card( $attrs ) {
  */
 function wcool_render_chip_list( $attrs, $block ) {
 	$variant = $attrs['variant'] ?? 'chips';
+
+	if ( 'brandbar' === $variant ) {
+		$out  = '<div class="brandbar"><div class="container">';
+		$out .= '<span class="brandbar__label">' . esc_html( $attrs['label'] ?? '' ) . '</span>';
+		$out .= '<ul>' . wcool_inner( $block ) . '</ul>';
+		$out .= '</div></div>';
+		return $out;
+	}
+
 	$ul_class = 'chip-wall';
 	if ( 'areas' === $variant ) {
 		$ul_class = 'areas__chips';
@@ -568,7 +682,14 @@ function wcool_render_chip_list( $attrs, $block ) {
  * Chip item.
  */
 function wcool_render_chip_item( $attrs ) {
-	$li_class = ! empty( $attrs['accent'] ) ? ' class="areas__chip--accent"' : '';
+	$classes = array();
+	if ( ! empty( $attrs['accent'] ) ) {
+		$classes[] = 'areas__chip--accent';
+	}
+	if ( ! empty( $attrs['current'] ) ) {
+		$classes[] = 'is-current';
+	}
+	$li_class = $classes ? ' class="' . esc_attr( implode( ' ', $classes ) ) . '"' : '';
 	$label    = esc_html( $attrs['label'] ?? '' );
 	$url      = $attrs['url'] ?? '';
 	$inner    = $url ? '<a href="' . esc_url( $url ) . '">' . $label . '</a>' : $label;
@@ -640,12 +761,12 @@ function wcool_render_feature_index( $attrs ) {
 function wcool_render_solutions_panels( $attrs ) {
 	$out  = '<section class="solutions">';
 	$out .= '<div class="container solutions__head">';
-	$out .= wcool_head(
-		array(
-			'kicker' => $attrs['kicker'] ?? '',
-			'title'  => $attrs['title'] ?? '',
-		)
-	);
+	if ( ! empty( $attrs['kicker'] ) ) {
+		$out .= '<p class="kicker"><span class="kicker__line"></span>' . esc_html( $attrs['kicker'] ) . '</p>';
+	}
+	if ( ! empty( $attrs['title'] ) ) {
+		$out .= '<h2 class="h2">' . wp_kses_post( $attrs['title'] ) . '</h2>';
+	}
 	$out .= '</div>';
 	foreach ( (array) ( $attrs['panels'] ?? array() ) as $p ) {
 		$out .= '<a class="solutions__panel" href="' . esc_url( $p['url'] ?? '' ) . '">';
@@ -722,13 +843,12 @@ function wcool_render_areas_band( $attrs ) {
 	$out .= '<div class="areas__scrim" aria-hidden="true"></div>';
 	$out .= '<div class="container areas__content">';
 	$out .= '<div>';
-	$out .= wcool_head(
-		array(
-			'kicker' => $attrs['kicker'] ?? '',
-			'title'  => $attrs['title'] ?? '',
-			'light'  => true,
-		)
-	);
+	if ( ! empty( $attrs['kicker'] ) ) {
+		$out .= '<p class="kicker kicker--light"><span class="kicker__line"></span>' . esc_html( $attrs['kicker'] ) . '</p>';
+	}
+	if ( ! empty( $attrs['title'] ) ) {
+		$out .= '<h2 class="h2">' . wp_kses_post( $attrs['title'] ) . '</h2>';
+	}
 	if ( ! empty( $attrs['lead'] ) ) {
 		$out .= '<p class="areas__lead">' . wp_kses_post( $attrs['lead'] ) . '</p>';
 	}
