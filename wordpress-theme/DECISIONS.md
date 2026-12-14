@@ -64,7 +64,7 @@
 
 ## G. Assets & performance
 
-27. **ফন্ট:** শুধু ইন্টারন্যাশনাল সেট থেকে Inter + Manrope (৮টি woff2) থিমে copy; `@font-face` local + `font-display: swap` + preload প্রধান weight। কোনো Google Fonts/বাইরের host নেই।
+27. **ফন্ট:** শুধু ইন্টারন্যাশনাল সেট থেকে Inter + Manrope (৮টি woff2) থিমে copy; `@font-face` local + `font-display: swap`। কোনো Google Fonts/বাইরের host নেই; আলাদা `<link rel=preload>` ট্যাগ নেই (সব URL থিমের নিজের ফাইল।
 28. **JS:** কোনো jQuery নেই; `assets/js/main.js` defer; `html.js` class সেই ফাইলের প্রথম লাইনে (ইনলাইন script নিষেধ বলে)। কোনো fetch/localStorage/track নেই (audit-এ verified)।
 29. **ইনলাইন `<script>`/`<link>` কোনোটাই নয়** — সব `wp_enqueue_script/style`, ভার্সন `WCOOL_VERSION`-এর সঙ্গে।
 30. **ইমেজ:** ১১টি photo + ৭টি brand logo + logo variants সব Media Library-তে import (title = filename, alt = উৎসের alt); `_wcool_source` meta = relative source path → re-run-এ duplicate হবে না। content-এ `@image:hero.jpg` placeholder → installer ID swap।
@@ -86,3 +86,20 @@
 40. Fresh install smoke: ZIP → activate → Run setup → ৫৩+২ পেজ, menu, front page, 1 H1/পেজ, কোনো raw `<!-- wp:` নয়, 200s।
 41. Second run → কোনো duplicate নয় (skipped)।
 42. Screenshots static vs WP @১৪৪০ + ৩৯০ (সম্ভব হলে)।
+
+
+## J. Implementation decisions (converter + runtime)
+
+43. **Page architecture:** `page.php` = `<main id="main"><div class="pg {page-data pg_class}">{the_content}</div>{talk}</main>`; `front-page.php` = main + content + talk. Content files বহন করে page-hero → `wcool/layout` (InnerBlocks: prose + sidebar) → related → brandband — ঠিক যেমন static .pg-এর সন্তান।
+44. **Solutions hero:** `split-hero--residential/--commercial` → `wcool/page-hero` variant (media + body, একই crumbs/kicker/h1); crumbs helper `wcool_crumbs_html()` উভয় hero-তে শেয়ার্ড।
+45. **Heading class:** article h2/id-সহ h2 static-এ class ছাড়া (CSS `.prose h2`) → render শুধু `className` থাকলে class দেয়; homepage h2 className `h2` থাকে।
+46. **Static nested-p bug:** ~১৬ পাতায় `<p class="lede"><p>…</p></p>` (invalid; browser ভাঙে)। Converter browser-DOM অনুসরণ করেছে (খালি lede + সাধারণ p) → WP output static-এর rendered অবস্থার সমান। Static file অক্ষত (constraint)।
+47. **Service schema:** provider exact static (address/taxID/email), কিন্তু telephone `+6586278810` — static-এ `++65…` typo ছিল, schema correctness-এর জন্য ঠিক করা।
+48. **Schema gate:** Rank Math inactive হলে theme ৫টি type ছাপে (WebSite/HVACBusiness শুধু home; BreadcrumbList/Service/FAQPage per page-data); active হলে Rank Math চালায় (Pages → Schema=None — README)।
+49. **Fluent import:** `TransferService::importForms()` File-wrapper programmatic-ভাবে অচল → একই storage-এ সরাসরি `FluentForm\App\Models\Form::insertGetId()` + `FormMeta::insert()` (যেগুলো importer-ও লেখে)। একবারই (option `wcool_fluent_form_id`); confirmation `customPage` = thank-you page ID (import-এর সময় replace)।
+50. **Fallback form:** `admin-post` → CPT `wcool_enquiry` + `wp_mail(sales@)`; nonce শুধু logged-in (cache-safe), honeypot; button "Send", note honest (§E)।
+51. **Robots:** সব পাতায় `noindex,nofollow` (user constraint — guide ছিল `noindex,follow`) → `rank_math_robots` ও theme meta দুটোতেই।
+52. **sitemap.xml:** installer ABSPATH-এ page-data থেকে লেখে (footer লিংক ভাঙবে না); Rank Math active হলেও physical file থাকে (RM index আলাদা path `/sitemap_index.xml`)।
+53. **Mega slug:** menu item title-এর প্রথম শব্দ = mega variant ("Areas we serve" → `areas`); walker patch করা।
+54. **Thank-you page:** static-এ কোনো source নেই → neutral utility content (heading + এক লাইন); redirect target হিসেবে বাধ্যতামূলক।
+55. **Title/og:** Rank Math না থাকলে `pre_get_document_title` = page-data seo_title; og:image per page (page-data og_image → WCOOL_URI)।
