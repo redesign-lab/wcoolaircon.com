@@ -2,6 +2,32 @@
 
 ## 1.0.0 — 2026-12-14
 
+## [1.0.1] — Playground QA fixes (2026-12-14)
+
+### Correctness
+- Walker: own `wcool_children` map (core `display_element()` overwrites `has_children` with a bool — mega buttons were degrading to plain links); `start_lvl`/`end_lvl` no-ops stop core `<ul class="sub-menu">` leaking into mega/column markup
+- Render callbacks normalized for the `($attributes, $content, WP_Block)` contract; `chip_list` internal call content arg
+- Installer: recursive `@image:` → attachment ID/URL resolver (was: empty `img src`); `GLOB_BRACE` replaced with per-extension globs (wasm PHP)
+- Schema: FAQPage reads `question`/`answer` attrs, finds FAQ blocks nested in `wcool/layout`; `home_url()` replaces undefined `WCOOL_DOMAIN`
+- page-shell loads `get_header()`/`get_footer()`; `pg_class` printed as-is (was doubled)
+- setup: robots `noindex,nofollow` per project constraint; duplicate theme canonical removed (core `rel_canonical` kept)
+
+### Static-parity fixes
+- Topbar rendered on the front page only (matches static site)
+- Sidebar variants: dynamic TOC, registered-office card (about/contact), rate-guide box; static CTA labels ("Call +65 8627 8810", "WhatsApp us")
+- `page-hero` GST badge attr (pricing / installation-cost)
+- Footer always uses `logo-light.png`
+- Hero image `fetchpriority="high"` + eager loading, width/height from attachment
+
+### Content
+- Converter captures sidebar TOC presence, office card, hero badge
+- **Leak fix:** internal rate-guide strategy sentence stripped from the service page; `clean_rate()` marker "Market analysis" added (single static page rebuilt — see DECISIONS §K.10)
+
+### Verified (fresh WP 7.2)
+- Run1:53 created /0 errors; run2:53 skipped (idempotent);22 media; menus/logo/favicon/permalinks ✓
+-53/53 pages:200, exact titles, noindex,nofollow,1 H1, JSON-LD, single canonical,0 raw `wp:`,0 empty `src`,0 leaks
+- `debug.log` clean; zero external requests; visual diff vs static: home0.00%, service0.02%, pricing1.6%, about1.5%
+
 Initial release — full port of the static site (53 pages) as a block-based theme.
 
 ### Theme base

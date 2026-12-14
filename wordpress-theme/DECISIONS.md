@@ -103,3 +103,19 @@
 53. **Mega slug:** menu item title-এর প্রথম শব্দ = mega variant ("Areas we serve" → `areas`); walker patch করা।
 54. **Thank-you page:** static-এ কোনো source নেই → neutral utility content (heading + এক লাইন); redirect target হিসেবে বাধ্যতামূলক।
 55. **Title/og:** Rank Math না থাকলে `pre_get_document_title` = page-data seo_title; og:image per page (page-data og_image → WCOOL_URI)।
+
+## K. Playground QA fixes (WP 7.2 live test,2026-12-14)
+
+1. **Walker child-map collision** — core `Walker::display_element()` writes a *bool* into `$this->has_children` during the walk, clobbering the theme's ID map (mega buttons silently degraded to plain links). The map now lives in a separate `protected $wcool_children` property; `$has_children` is left to core.
+2. **`start_lvl`/`end_lvl` no-ops** in both nav walkers — core's `<ul class="sub-menu">` wrappers were nesting inside the mega/column markup. Structure is fully emitted by `start_el`/`end_el`.
+3. **Render callback contract** — WP calls `($attributes, $content, WP_Block)`. Callbacks declaring `($attrs, $block)` received the string `$content` as `$block`; normalized via `wcool_block_arr()`.
+4. **`@image:` resolver** — installer now recursively rewrites every `@image:file` attr (incl. nested arrays like `brand-marquee.images`) to attachment ID + URL at page insert (`wcool_resolve_images()`). Before: `esc_url('@image:…')` → empty `src`.
+5. **Topbar = front page only** — static site renders the dark topbar on the homepage only (interior pages never had it). `header.php` gates it with `is_front_page()` for exact parity.
+6. **Sidebar has three variants** (converter now captures presence): TOC (`details.side__toc` → dynamic section scan at render), registered-office card (`div.side__card` — about/contact), rate-guide price box. CTA block renders on the46 TOC pages only; about/contact get the card alone.
+7. **`page-hero` badge** — `pg-hero__badge` ("All prices incl. GST (9%)") captured as `badge` attr (pricing + installation-cost pages), spec + render added.
+8. **FAQPage schema keys** — faq-item attrs are `question`/`answer` (not `q`/`a`); schema reads both, and FAQ blocks are found recursively (they sit inside `wcool/layout`).
+9. **Footer logo** — always `logo-light.png` (static footer never uses the primary logo); `custom_logo` stays header-only.
+10. **Internal-text leak (static)** — `clean_rate()` missed the marker "Market analysis", letting a competitor-analysis sentence from the CSV ship in `aircon-servicing-singapore/` (static + WP). Fixed: marker added, page rebuilt, content regenerated. This is the one deliberate touch outside `wordpress-theme/` — it serves the standing "internal strategy text never public" rule; no other static output changed (verified by `git diff --stat`).
+11. **noindex,nofollow** — theme fallback robots per user constraint (not guide's `noindex,follow`); core `rel_canonical` kept as the single canonical.
+12. **Test results (fresh WP 7.2 install from ZIP-equivalent theme folder)** — run1:53 pages created,0 errors,22 media, menus rebuilt; run2:53 skipped (idempotent). Sweep:53/53 →200 with exact titles, `noindex,nofollow`,1 H1, JSON-LD, single canonical, no raw `wp:`, no `@image:`, no empty `src`, topbar home-only; `debug.log`0 fatals/0 warnings; zero external resource requests. Visual (Playwright1440/390): home **0.00%**, service **0.02%**, pricing1.6%, about1.5% pixel diff vs static (residual = sub-pixel AA).
+
