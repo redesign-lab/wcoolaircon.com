@@ -308,6 +308,10 @@ PHONE_ICON = ('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
               '<path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16.5 13l4 1.5v3a2.5 2.5 0 0 1-2.7 2.5'
               'C10.4 19.6 4.4 13.6 4 6.2A2.5 2.5 0 0 1 6.5 3.5Z"/></svg>')
 
+CAL_ICON = ('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
+            '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/>'
+            '<path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>')
+
 MAIL_ICON = ('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
              '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>')
 
@@ -415,11 +419,11 @@ def header_html(prefix, active_group=""):
         <li class="nav__item nav__item--plain">{nav_link("/about-us/", "About", prefix, active=abt_active)}</li>
       </ul>
       <div class="nav__cta">
-        <a class="btn btn--navy nav__call" href="tel:{PHONE_TEL}">{PHONE_ICON}<span>{PHONE_PRETTY}</span></a>
-        <a class="btn btn--accent" href="{booking_h}">Book Now</a>
-        <a class="btn btn--wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp us">{WA_ICON}<span>WhatsApp</span></a>
+        <a class="btn btn--teal nav__call" href="tel:{PHONE_TEL}">{PHONE_ICON}<span>Call Now</span></a>
+        <a class="btn btn--navy" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp us">{WA_ICON}<span>WhatsApp</span></a>
       </div>
     </nav>
+    <a class="btn btn--teal header__callbtn" href="tel:{PHONE_TEL}" aria-label="Call {PHONE_PRETTY}">{PHONE_ICON}<span>Call Now</span></a>
     <button class="burger" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
       <span class="burger__line"></span><span class="burger__line"></span><span class="burger__line"></span>
     </button>
@@ -541,7 +545,7 @@ def talk_html(prefix, preselect=""):
         <span class="field__label">Description</span>
         <textarea name="desc" rows="4" placeholder="Unit type, the problem, your address, preferred timing…"></textarea>
       </label>
-      <button class="btn btn--accent btn--lg talkform__submit" type="submit">Send via WhatsApp</button>
+      <button class="btn btn--teal btn--lg talkform__submit" type="submit">Send via WhatsApp</button>
       <p class="talkform__note">Opens WhatsApp with your details pre-filled to {PHONE_PRETTY}. No spam, no automated calls.</p>
     </form>
   </div>
@@ -622,6 +626,7 @@ def shell(row, prefix, main_html, schemas, active_group="", body_class="",
     if "$X" in description:
         description = description.replace("From $X/Unit", "From S$42/Unit")
         description = description.replace("$X/Unit", "S$88/Unit")
+    booking_h, _ = rel("/booking/", prefix)
     ld = "".join(
         '<script type="application/ld+json">' + json.dumps(s, ensure_ascii=False) + "</script>"
         for s in schemas)
@@ -658,9 +663,9 @@ def shell(row, prefix, main_html, schemas, active_group="", body_class="",
 {talk_html(prefix, preselect)}
   </main>
 {footer_html(prefix)}
-  <div class="float" aria-label="Quick contact">
-    <a class="float__btn float__btn--wa" href="{WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}</a>
-    <a class="float__btn float__btn--call" href="tel:{PHONE_TEL}" aria-label="Call {PHONE_PRETTY}">{PHONE_ICON}</a>
+  <div class="dock" aria-label="Quick contact">
+    <a class="dock__btn dock__btn--wa" href="{WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
+    <a class="dock__btn dock__btn--book" href="{booking_h}">{CAL_ICON}<span>Book Now</span></a>
   </div>
   <script src="{prefix}js/script.js" defer></script>
 </body>
@@ -729,9 +734,9 @@ def sidebar_html(prefix, toc, row, related=None):
     {price_block}
     <div class="side__cta">
       <span class="side__label">Need this service?</span>
-      <a class="btn btn--accent" href="tel:{PHONE_TEL}">Call {PHONE_PRETTY}</a>
-      <a class="btn btn--wa" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a>
-      <a class="btn btn--ghost-dark" href="{rel('/booking/', prefix)[0]}">Book online</a>
+      <a class="btn btn--teal" href="tel:{PHONE_TEL}">{PHONE_ICON}Call {PHONE_PRETTY}</a>
+      <a class="btn btn--navy" href="{WA}" target="_blank" rel="noopener">{WA_ICON}WhatsApp us</a>
+      <a class="btn btn--outline" href="{rel('/booking/', prefix)[0]}">{CAL_ICON}Book online</a>
     </div>
   </div>
 </aside>"""
@@ -1025,7 +1030,7 @@ def page_location(row, prefix):
     <h1 class="pg-hero__title">{esc(row['H1'])}</h1>
     <p class="pg-hero__lede">Serving homes and businesses across {esc(town)} — island-wide Singapore.</p>
     <div class="pg-hero__actions">
-      <a class="btn btn--accent" href="{rel('/booking/', prefix)[0]}">Book in {esc(town)}</a>
+      <a class="btn btn--teal" href="{rel('/booking/', prefix)[0]}">{CAL_ICON}Book in {esc(town)}</a>
       <a class="btn btn--ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a>
     </div>
   </div>
@@ -1075,13 +1080,13 @@ def page_info(row, prefix):
     extra = ""
     preselect = ""
     if pid == "WC-INFO-03":
-        extra = ('<div class="pg-hero__actions"><a class="btn btn--accent" href="#contact">'
+        extra = ('<div class="pg-hero__actions"><a class="btn btn--teal" href="#contact">'
                  'Jump to booking form</a><a class="btn btn--ghost" href="'
                  + WA + '" target="_blank" rel="noopener">WhatsApp instead</a></div>')
         preselect = ""
     if pid == "WC-INFO-02":
         extra = ('<div class="pg-hero__actions">'
-                 f'<a class="btn btn--accent" href="tel:{PHONE_TEL}">Call {PHONE_PRETTY}</a>'
+                 f'<a class="btn btn--teal" href="tel:{PHONE_TEL}">{PHONE_ICON}Call {PHONE_PRETTY}</a>'
                  f'<a class="btn btn--ghost" href="mailto:{EMAIL}">Email us</a>'
                  f'<a class="btn btn--ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp</a>'
                  '</div>')
