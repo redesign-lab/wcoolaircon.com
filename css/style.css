@@ -46,6 +46,11 @@
   --font-text:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 
   --radius-s:6px;
+  --cyan:#17b8d4;
+  --cyan-600:#12a2bc;
+  --btn-navy:#123048;
+  --wa-green:#128c7f;
+  --line-strong:#d9e6eb;
   --radius-m:10px;
   --radius-l:16px;
 
@@ -125,7 +130,7 @@ button{font:inherit}
   font-family:var(--font-display);font-weight:700;font-size:.93rem;
   letter-spacing:.01em;
   padding:12px 18px;min-height:44px;
-  border-radius:var(--radius-s);
+  border-radius:10px;
   border:2px solid transparent;
   cursor:pointer;
   transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s,box-shadow .25s;
@@ -135,12 +140,16 @@ button{font:inherit}
 .btn--lg{padding:14px 20px;font-size:.96rem;min-height:48px}
 .btn--accent{background:var(--orange-500);color:var(--navy-950);box-shadow:0 12px 30px -12px rgba(245,145,0,.65)}
 .btn--accent:hover{background:var(--orange-400);color:var(--navy-950);transform:translateY(-2px)}
-.btn--navy{background:var(--navy-900);color:#fff}
-.btn--navy:hover{background:var(--navy-700);color:#fff;transform:translateY(-2px)}
+.btn--navy{background:var(--btn-navy);color:#fff}
+.btn--navy:hover{background:#0d2438;color:#fff;transform:translateY(-2px)}
+.btn--teal{background:var(--cyan);color:#fff;box-shadow:0 14px 32px -16px rgba(23,184,212,.85)}
+.btn--teal:hover{background:var(--cyan-600);color:#fff;transform:translateY(-2px);box-shadow:0 18px 36px -16px rgba(23,184,212,.95)}
+.btn--outline{background:#fff;border-color:var(--line-strong);color:#143046}
+.btn--outline:hover{border-color:var(--btn-navy);color:var(--btn-navy);background:var(--ice-50);transform:translateY(-2px)}
 .btn--ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06)}
 .btn--ghost:hover{background:#fff;color:var(--navy-900);border-color:#fff}
-.btn--ghost-dark{border-color:var(--line);color:var(--ink);background:transparent}
-.btn--ghost-dark:hover{border-color:var(--navy-900);color:var(--navy-900)}
+.btn--ghost-dark{border-color:var(--line-strong);color:#143046;background:#fff}
+.btn--ghost-dark:hover{border-color:var(--btn-navy);color:var(--btn-navy)}
 
 /* ---------- Icons (shared stroke) ---------- */
 .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -184,22 +193,29 @@ button{font:inherit}
 .nav__list a:hover{color:var(--teal-600)}
 .nav__list a:hover::after,.nav__list a.is-active::after{right:0}
 .nav__cta{display:flex;gap:10px;align-items:center}
-.nav__call{display:none}
+.header__callbtn{display:none}
 .nav .btn--accent{padding:11px 18px;min-height:42px;font-size:.9rem}
 
 /* Burger */
 .burger{
   display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
-  width:46px;height:46px;padding:10px;
-  background:var(--navy-900);border:0;border-radius:var(--radius-s);cursor:pointer;
+  width:44px;height:44px;padding:10px;flex:none;
+  background:#fff;border:1.5px solid var(--line-strong);border-radius:10px;cursor:pointer;
 }
-.burger__line{display:block;height:2.5px;width:100%;background:#fff;border-radius:2px;transition:transform .3s var(--ease),opacity .2s}
+.burger__line{display:block;height:2.5px;width:100%;background:var(--btn-navy);border-radius:2px;transition:transform .3s var(--ease),opacity .2s}
 .burger[aria-expanded="true"] .burger__line:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
 .burger[aria-expanded="true"] .burger__line:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] .burger__line:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 
 /* Mobile nav panel */
 @media (max-width:1023.98px){
+  :root{--header-h:60px}
+  .brand img{width:clamp(116px,30vw,158px)}
+  .header__inner{gap:10px}
+  .header__callbtn{
+    display:inline-flex;padding:9px 13px;min-height:42px;font-size:.9rem;gap:6px;
+  }
+  .header__callbtn .ico{width:17px;height:17px}
   .nav{
     position:fixed;inset:var(--header-h) 0 0 0;
     background:var(--navy-950);
@@ -222,11 +238,9 @@ button{font:inherit}
   .nav__cta{flex-direction:column;stretch;gap:12px;margin-top:26px}
   .nav__cta .btn{width:100%;min-height:52px;font-size:1rem}
   .nav__call{display:inline-flex}
-  /* inside the dark panel the call button must be light, not dark-on-dark */
-  .nav__cta .nav__call{
-    border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06);
-  }
-  .nav__cta .nav__call:hover{background:#fff;color:var(--navy-900);border-color:#fff}
+  /* inside the dark panel the WhatsApp button flips to light for contrast */
+  .nav__cta .btn--navy{background:#fff;color:var(--navy-900)}
+  .nav__cta .btn--navy:hover{background:#e6f2f8;color:var(--navy-900)}
 }
 @media (min-width:1024px){
   .burger{display:none}
@@ -503,6 +517,41 @@ button{font:inherit}
 }
 .brandsys__group .chip-wall{margin-top:0}
 @media (min-width:900px){ .brandsys__groups{grid-template-columns:.9fr 1.1fr} }
+
+/* ---------- Bottom dock (WhatsApp + Book Now) ---------- */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;
+  display:flex;gap:10px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  box-shadow:0 -10px 34px -18px rgba(4,24,43,.4);
+}
+.dock__btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:9px;
+  min-height:50px;border-radius:10px;
+  font-family:var(--font-display);font-weight:700;font-size:.97rem;
+  transition:transform .25s var(--ease),background .25s,box-shadow .25s;
+}
+.dock__btn .ico{width:20px;height:20px;flex:none}
+.dock__btn:hover{transform:translateY(-2px)}
+.dock__btn--wa{background:var(--wa-green);color:#fff;box-shadow:0 12px 28px -14px rgba(18,140,127,.8)}
+.dock__btn--wa:hover{background:#0f7a6f;color:#fff}
+.dock__btn--book{background:var(--btn-navy);color:#fff;box-shadow:0 12px 28px -14px rgba(18,48,72,.75)}
+.dock__btn--book:hover{background:#0d2438;color:#fff}
+@media (max-width:1023.98px){
+  body{padding-bottom:82px}
+}
+@media (min-width:1024px){
+  .dock{
+    left:auto;right:22px;bottom:22px;width:auto;max-width:420px;
+    padding:0;background:none;border:0;box-shadow:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;gap:12px;
+  }
+  .dock__btn{flex:none;padding:0 24px;min-height:52px;font-size:.98rem;
+    box-shadow:0 18px 40px -18px rgba(4,24,43,.55)}
+}
 
 /* ---------- Why us ---------- */
 .why{background:var(--white)}
