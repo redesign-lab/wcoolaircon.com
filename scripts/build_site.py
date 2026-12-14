@@ -255,6 +255,180 @@ def enrich_section(inner):
     return inner
 
 
+# --- rich section components (service/solutions pages) ---------------------
+PHOTO_ALTS = {
+    "svc-wash.jpg": "Chemical wash foam on an open air conditioner evaporator coil",
+    "svc-install.jpg": "Technician mounting a bracket for a wall air conditioner",
+    "svc-repair.jpg": "Technician testing an air conditioner circuit with a multimeter",
+    "svc-gas.jpg": "Refrigerant gauges connected to an outdoor air-conditioning unit",
+    "technician.jpg": "W COOL AIRCON service technician in branded polo uniform",
+    "residential.jpg": "Modern Singapore living room with a wall-mounted split air conditioner",
+    "commercial.jpg": "Air-conditioned modern commercial office space in Singapore",
+}
+
+WARN_RE = re.compile(
+    r"not fix|won'?t|will not|red flag|myth|never|stop using|mistake|avoid|doesn'?t fix",
+    re.I)
+PRICE_RE = re.compile(r"price|pricing|cost|how much|\brate\b", re.I)
+FLOW_RE = re.compile(r"process|how we|recharge|damage control|diy-safe|we detect", re.I)
+
+
+def page_photo(row):
+    """Existing photo for the feature split (honest alt text per asset)."""
+    if row["Page_Type"] in ("Residential", "Commercial"):
+        return "technician.jpg"   # hero already uses residential/commercial.jpg
+    url = row["Target_URL"].lower()
+    if "chemical-wash" in url or "chemical-overhaul" in url:
+        return "svc-wash.jpg"
+    if "gas-leak" in url:
+        return "svc-repair.jpg"
+    if "gas-top-up" in url:
+        return "svc-gas.jpg"
+    if "install" in url or "piping" in url or "replacement" in url:
+        return "svc-install.jpg"
+    if "repair" in url or "troubleshooting" in url or "water-leakage" in url:
+        return "svc-repair.jpg"
+    return "technician.jpg"
+
+
+def _li_count(html):
+    return len(re.findall(r"<li[ >]", html))
+
+
+def classify_section(heading, inner):
+    """Map a rendered section to a visual component kind."""
+    if "<table" in inner:
+        return "compare"
+    if "<ol" in inner:
+        return "flow" if FLOW_RE.search(heading) and _li_count(inner) <= 6 else "panel"
+    if "<ul" in inner:
+        return "grid" if _li_count(inner) >= 4 else "list"
+    if WARN_RE.search(heading):
+        return "warn"
+    if PRICE_RE.search(heading):
+        return "price"
+    return "prose"
+
+
+def build_vs(inner):
+    """3-column markdown table → side-by-side VS component (keeps all text)."""
+    ths = re.findall(r"<th>(.*?)</th>", inner, re.S)
+    trs = re.findall(r"<tr>(.*?)</tr>", inner, re.S)
+    rows = []
+    for tr in trs[1:]:
+        tds = re.findall(r"<td>(.*?)</td>", tr, re.S)
+        if len(tds) == 3:
+            rows.append(tds)
+    if len(ths) < 3 or not rows:
+        return inner
+    cap = f'<p class="vs__caption">{ths[0].strip()}</p>' if ths[0].strip() else ""
+    sides = []
+    for i, (head, col) in enumerate(((ths[1], 1), (ths[2], 2))):
+        dl = "".join(
+            f'<div class="vs__row"><dt>{r[0]}</dt><dd>{r[col]}</dd></div>'
+            for r in rows)
+        mod = " vs__side--alt" if i else ""
+        sides.append(
+            f'<div class="vs__side{mod}" data-reveal>'
+            f'<p class="vs__head">{head.strip()}</p>'
+            f'<dl class="vs__rows">{dl}</dl></div>')
+    badge = '<span class="vs__badge" data-reveal aria-hidden="true">VS</span>'
+    return f'{cap}<div class="vs">{sides[0]}{badge}{sides[1]}</div>'
+
+
+def build_flow(inner):
+    """Ordered process list → animated vertical timeline card."""
+    items = re.findall(r"<li>(.*?)</li>", inner, re.S)
+    if not items:
+        return inner
+    lis = "".join(
+        f'<li class="flow__item" data-reveal>'
+        f'<span class="flow__no">{i + 1:02d}</span>'
+        f'<span class="flow__txt">{it}</span></li>'
+        for i, it in enumerate(items))
+    return f'<ol class="flow">{lis}</ol>'
+
+
+WARN_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true">'
+            '<path d="M12 4 3 20h18L12 4Z"/><path d="M12 10.5v4.2"/>'
+            '<path d="M12 17.4h.01"/></svg>')
+
+
+def render_rich_section(sid, heading, inner, photo, prefix, state):
+    """Render one content section as a designed, animated component."""
+    kind = classify_section(heading, inner)
+    warn = kind == "warn" or (
+        kind in ("list", "grid", "panel") and bool(WARN_RE.search(heading)))
+    price = (not warn) and kind in ("price", "prose") and bool(
+        PRICE_RE.search(heading))
+    cls = ["content-sec"]
+    body = inner
+    reveal_sec = True
+
+    if (not state["split_used"] and photo
+            and kind in ("prose", "grid", "panel", "list")
+            and not WARN_RE.search(heading)):
+        # one photo feature per page — breaks the blog-style text column
+        state["split_used"] = True
+        flip = state["split_n"] % 2 == 1
+        state["split_n"] += 1
+        cls_img = " feature--flip" if flip else ""
+        body = (
+            f'<div class="feature{cls_img}" data-reveal>'
+            f'<div class="feature__media"><img src="{prefix}assets/images/{photo}" '
+            f'alt="{esc(PHOTO_ALTS.get(photo, ""))}" width="1408" height="768" '
+            f'loading="lazy"></div>'
+            f'<div class="feature__body">{inner}</div></div>')
+        warn = price = False
+        reveal_sec = False
+    elif kind == "compare":
+        body = build_vs(inner)
+        cls.append("sec--compare")
+        reveal_sec = False
+    elif kind == "flow":
+        body = build_flow(inner)
+        cls.append("sec--flow")
+        reveal_sec = False
+    elif warn:
+        cls.append("sec--warn")
+        body = (f'<div class="warnbox" data-reveal>'
+                f'<span class="warnbox__ico" aria-hidden="true">{WARN_SVG}</span>'
+                f'<div class="warnbox__body">{inner}</div></div>')
+        reveal_sec = False
+    elif price:
+        cls.append("sec--price")
+        body = inner
+    elif kind == "panel":
+        cls.append("sec--tint")
+        state["last_tint"] = True
+    elif kind == "list":
+        cls.append("sec--tint")
+        state["last_tint"] = True
+    elif kind == "grid":
+        state["last_tint"] = False
+    else:  # prose — editorial rhythm: plain / tint card / statement
+        state["prose_n"] += 1
+        text_len = len(re.sub(r"<[^>]+>", " ", inner).strip())
+        pick = ("plain", "tint", "statement")[state["prose_n"] % 3]
+        if pick == "statement" and text_len >= 430:
+            pick = "plain"
+        if pick == "tint" and state["last_tint"]:
+            pick = "plain"
+        state["last_tint"] = pick == "tint"
+        if pick == "tint":
+            cls.append("sec--tint")
+        elif pick == "statement":
+            cls.append("sec--statement")
+
+    if price:
+        state["last_tint"] = False
+    rv = "" if reveal_sec else ""
+    if reveal_sec:
+        rv = " data-reveal"
+    return (f'<section class="{" ".join(cls)}" id="{sid}"{rv}>'
+            f'<h2>{esc(heading)}</h2>{body}</section>')
+
+
 # Brand pages shared boilerplate leads — rewritten per page so no sentence
 # repeats across pages (anti-cannibalization pass).
 BRAND_LEAD_VARIANTS = {
@@ -283,7 +457,7 @@ BRAND_LEAD_VARIANTS = {
 }
 
 
-def build_body(body, prefix, h1):
+def build_body(body, prefix, h1, rich=False, photo=None):
     """Return (html, sections[(id, title)], faqs[(q,a), ...])."""
     # strip internal strategy notes that must not appear in public copy
     body = (body or "").replace(
@@ -303,6 +477,7 @@ def build_body(body, prefix, h1):
         return s if n == 0 else f"{s}-{n+1}"
 
     first = True
+    rich_state = {"split_used": False, "split_n": 0, "prose_n": 0, "last_tint": False}
     for heading, chunk in sections:
         if heading is None:
             html_out.append(f'<p class="lede">{inline(chunk.strip(), prefix)}</p>')
@@ -335,8 +510,12 @@ def build_body(body, prefix, h1):
                 continue
         toc.append((sid, heading))
         inner = enrich_section(render_chunk(chunk, prefix))
-        html_out.append(
-            f'<section class="content-sec" id="{sid}"><h2>{esc(heading)}</h2>{inner}</section>')
+        if rich:
+            html_out.append(
+                render_rich_section(sid, heading, inner, photo, prefix, rich_state))
+        else:
+            html_out.append(
+                f'<section class="content-sec" id="{sid}"><h2>{esc(heading)}</h2>{inner}</section>')
     return "\n".join(html_out), toc, faqs
 
 
@@ -895,7 +1074,8 @@ def brand_marquee_html(prefix):
 
 def page_service(row, prefix):
     body = row["PAGE_CONTENT_FULL"]
-    content, toc, faqs = build_body(body, prefix, row["H1"])
+    content, toc, faqs = build_body(body, prefix, row["H1"],
+                                    rich=True, photo=page_photo(row))
     trail = [("Home", "/"), ("Services", "/services/"), (row["Page_Name"], None)]
     schemas = [crumbs_schema(trail, row["Full_URL"])]
     schemas.append({
@@ -982,7 +1162,8 @@ def page_hub(row, prefix):
 
 def page_solutions(row, prefix):
     body = row["PAGE_CONTENT_FULL"]
-    content, toc, faqs = build_body(body, prefix, row["H1"])
+    content, toc, faqs = build_body(body, prefix, row["H1"],
+                                    rich=True, photo=page_photo(row))
     kind = "residential" if row["Page_Type"] == "Residential" else "commercial"
     photo = "residential.jpg" if kind == "residential" else "commercial.jpg"
     trail = [("Home", "/"),
