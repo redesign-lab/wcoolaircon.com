@@ -81,9 +81,12 @@ class WCOOL_Walker extends Walker_Nav_Menu {
 	/**
 	 * IDs that have children in this menu.
 	 *
+	 * Separate from core Walker::$has_children — core's display_element()
+	 * overwrites that property with a bool during the walk.
+	 *
 	 * @var array
 	 */
-	protected $has_children = array();
+	protected $wcool_children = array();
 
 	/**
 	 * Slug of the current depth-0 item (mega variant).
@@ -95,16 +98,27 @@ class WCOOL_Walker extends Walker_Nav_Menu {
 	/**
 	 * Build the children map, then walk.
 	 */
-	public function walk( $elements, $max_depth ) {
-		$this->has_children = array();
+	public function walk( $elements, $max_depth, ...$args ) {
+		$this->wcool_children = array();
 		foreach ( $elements as $element ) {
 			if ( ! empty( $element->menu_item_parent ) ) {
-				$this->has_children[ (int) $element->menu_item_parent ] = true;
+				$this->wcool_children[ (int) $element->menu_item_parent ] = true;
 			}
 		}
 		$args = func_get_args();
 		return call_user_func_array( array( 'parent', 'walk' ), $args );
 	}
+
+	/**
+	 * Structure is fully emitted by start_el/end_el — core's sub-menu
+	 * lists would nest inside the mega markup.
+	 */
+	public function start_lvl( &$output, $depth = 0, $args = null ) {}
+
+	/**
+	 * See start_lvl().
+	 */
+	public function end_lvl( &$output, $depth = 0, $args = null ) {}
 
 	/**
 	 * Depth-0 item: button (mega) or plain link.
@@ -113,7 +127,7 @@ class WCOOL_Walker extends Walker_Nav_Menu {
 		if ( 0 === $depth ) {
 			// Mega slug from the title's first word: "Areas we serve" → areas.
 			$this->current_slug = sanitize_title( (string) strtok( $item->title, ' ' ) );
-			$has_kids          = isset( $this->has_children[ (int) $item->ID ] );
+			$has_kids          = isset( $this->wcool_children[ (int) $item->ID ] );
 			if ( $has_kids ) {
 				$output .= '<li class="nav__item has-mega" data-mega>';
 				$output .= '<button class="nav__link" type="button" aria-expanded="false">'
@@ -162,7 +176,7 @@ class WCOOL_Walker extends Walker_Nav_Menu {
 	 */
 	public function end_el( &$output, $item, $depth = 0, $args = null ) {
 		if ( 0 === $depth ) {
-			$has_kids = isset( $this->has_children[ (int) $item->ID ] );
+			$has_kids = isset( $this->wcool_children[ (int) $item->ID ] );
 			if ( $has_kids ) {
 				if ( 'services' === $this->current_slug ) {
 					$output .= '</div>'; // .mega__cols
@@ -185,6 +199,16 @@ class WCOOL_Walker extends Walker_Nav_Menu {
  * (items_wrap outputs items only).
  */
 class WCOOL_Footer_Walker extends Walker_Nav_Menu {
+
+	/**
+	 * Columns/lists are opened by start_el — no core sub-menu lists.
+	 */
+	public function start_lvl( &$output, $depth = 0, $args = null ) {}
+
+	/**
+	 * See start_lvl().
+	 */
+	public function end_lvl( &$output, $depth = 0, $args = null ) {}
 
 	/**
 	 * Open column + heading + list.

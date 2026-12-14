@@ -9,25 +9,7 @@
 <footer class="footer">
 	<div class="container footer__grid">
 		<div class="footer__brand">
-			<?php
-			if ( has_custom_logo() ) {
-				echo wp_get_attachment_image(
-					(int) get_theme_mod( 'custom_logo' ),
-					'full',
-					array(
-						'alt'     => WCOOL_COMPANY,
-						'loading' => 'lazy',
-						'width'   => 1100,
-						'height'  => 385,
-					),
-					false
-				);
-			} else {
-				?>
-				<img src="<?php echo esc_url( WCOOL_URI . '/assets/images/logo-light.png' ); ?>" alt="<?php echo esc_attr( WCOOL_COMPANY ); ?>" width="1100" height="385" loading="lazy" />
-				<?php
-			}
-			?>
+			<img src="<?php echo esc_url( WCOOL_URI . '/assets/images/logo-light.png' ); ?>" alt="<?php echo esc_attr( WCOOL_COMPANY ); ?>" width="1100" height="385" loading="lazy" />
 			<p><?php esc_html_e( 'Professional aircon installation, servicing, repair and maintenance solutions in Singapore.', 'wcool-aircon' ); ?></p>
 			<p class="footer__uen">
 				<?php esc_html_e( 'Company Reg. No. (UEN)', 'wcool-aircon' ); ?>
