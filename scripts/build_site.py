@@ -615,6 +615,13 @@ def shell(row, prefix, main_html, schemas, active_group="", body_class="",
     full_url = row["Full_URL"] if row.get("Full_URL") else DOMAIN + row["Target_URL"]
     title = title or row["SEO_Title"]
     description = description or row["Meta_Description"]
+    # CSV price placeholders → published rate-card figures
+    if "$X" in title:
+        title = title.replace("From $X/Unit", "From S$42/Unit")
+        title = title.replace("$X/Unit", "S$88/Unit")
+    if "$X" in description:
+        description = description.replace("From $X/Unit", "From S$42/Unit")
+        description = description.replace("$X/Unit", "S$88/Unit")
     ld = "".join(
         '<script type="application/ld+json">' + json.dumps(s, ensure_ascii=False) + "</script>"
         for s in schemas)
