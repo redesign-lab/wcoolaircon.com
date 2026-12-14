@@ -715,10 +715,13 @@ button{font:inherit}
   .feat__card--tall{grid-row:span 2;min-height:440px}
   .feat__card--wide{grid-column:1/-1}
   .why__grid{grid-template-columns:1fr 1fr}
-  .why__item:last-child{grid-column:1/-1}
   .steps{grid-template-columns:1fr 1fr;gap:34px 30px}
   .footer__grid{grid-template-columns:1.4fr 1fr 1fr}
   .footer__contact{grid-column:1/-1}
+}
+
+@media (min-width:640px) and (max-width:1023.98px){
+  .why__item:last-child{grid-column:1/-1}
 }
 
 @media (min-width:768px){
