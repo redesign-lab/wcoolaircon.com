@@ -152,10 +152,11 @@ button{font:inherit}
 .topbar__right{display:flex;gap:22px}
 
 /* ---------- Header ---------- */
+/* NOTE: no backdrop-filter/filter here — they would turn the header into the
+   containing block for the fixed mobile nav panel and collapse it. */
 .header{
   position:sticky;top:0;z-index:90;
-  background:rgba(255,255,255,.96);
-  backdrop-filter:saturate(1.4) blur(8px);
+  background:rgba(255,255,255,.97);
   border-bottom:1px solid var(--line);
   transition:box-shadow .3s;
 }
@@ -208,7 +209,7 @@ button{font:inherit}
   }
   body.nav-open{overflow:hidden}
   body.nav-open .nav{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-  .nav__list{flex-direction:column;align-items:stretch;gap:0}
+  .nav__list{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .nav__list li{border-bottom:1px solid rgba(255,255,255,.1)}
   .nav__list a{
     display:block;color:#eaf4fa;font-size:1.35rem;font-weight:700;
@@ -219,6 +220,11 @@ button{font:inherit}
   .nav__cta{flex-direction:column;stretch;gap:12px;margin-top:26px}
   .nav__cta .btn{width:100%;min-height:52px;font-size:1rem}
   .nav__call{display:inline-flex}
+  /* inside the dark panel the call button must be light, not dark-on-dark */
+  .nav__cta .nav__call{
+    border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06);
+  }
+  .nav__cta .nav__call:hover{background:#fff;color:var(--navy-900);border-color:#fff}
 }
 @media (min-width:1024px){
   .burger{display:none}
